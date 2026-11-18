@@ -191,7 +191,7 @@ def build():
         path = DATA / group / checked_part(filename)
         if group in {"team", "personal"} and (group, filename) not in current_files and path.is_file():
             path.unlink()
-    manifest.write_text(json.dumps(downloads, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest.write_text(json.dumps(downloads, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Built {len(downloads)} downloads.")
 
 

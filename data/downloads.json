@@ -1,0 +1,52 @@
+{
+  "team-1": {
+    "file": "需求文档.pdf",
+    "title": "需求文档",
+    "group": "team"
+  },
+  "team-2": {
+    "file": "设计文档.pdf",
+    "title": "设计文档",
+    "group": "team"
+  },
+  "team-3": {
+    "file": "实现文档.pdf",
+    "title": "实现文档",
+    "group": "team"
+  },
+  "team-4": {
+    "file": "用户手册.pdf",
+    "title": "用户手册",
+    "group": "team"
+  },
+  "team-5": {
+    "file": "部署文档.pdf",
+    "title": "部署文档",
+    "group": "team"
+  },
+  "personal-1-1": {
+    "file": "作业1.zip",
+    "title": "作业1 · Web 前端初探",
+    "group": "personal"
+  },
+  "personal-2-1": {
+    "file": "作业2.zip",
+    "title": "作业2 · Web 前端设计",
+    "group": "personal"
+  },
+  "personal-3-1": {
+    "file": "作业3.zip",
+    "title": "作业3 · 开源建站工具初试",
+    "group": "personal"
+  },
+  "team-6": {
+    "file": "项目展示.pptx",
+    "title": "项目展示",
+    "group": "team"
+  },
+  "team-7": {
+    "file": "录屏讲解.mp4",
+    "title": "录屏讲解",
+    "group": "team"
+  }
+}
