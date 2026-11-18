@@ -1,0 +1,23 @@
+/*
+Theme Name: Hour Angle Field Journal
+Description: A single-column WordPress field journal with an observation hero and recent entries.
+Version: 1.0.0
+*/
+* {box-sizing:border-box}
+body {margin:0;background:#f5f2e9;color:#252c26;font:16px/1.7 system-ui,sans-serif}
+a {color:inherit}
+.wrap {width:min(1060px,calc(100% - 42px));margin:auto}
+.site-nav {display:flex;justify-content:space-between;gap:20px;padding:18px 0}
+.site-nav a {text-decoration:none;font-weight:700}
+.hero {background:#17241d url('deep-field.jpg') center 52%/cover;color:#fff;min-height:430px;display:grid;align-items:end}
+.hero .wrap {padding:40px 0;text-shadow:0 2px 18px #000}
+.hero h1 {margin:0;font-size:60px;line-height:1.13}
+.hero p {margin:.6rem 0 0;font-size:19px}
+main.wrap {padding:35px 0 55px}
+h2 {margin-top:0}
+.entries {display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.entry {background:#fcfaf2;border:1px solid #d1d4c9;padding:16px;border-radius:4px}
+.entry time {font:12px Consolas,monospace;color:#58665b}
+.entry h3 {margin:.3rem 0}
+footer {border-top:1px solid #d1d4c9;padding:16px 0;color:#58665b}
+@media(max-width:640px) {.entries{grid-template-columns:1fr}.hero h1{font-size:40px}.hero{min-height:320px}}
