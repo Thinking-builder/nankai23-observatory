@@ -1,0 +1,2 @@
+<?php /** Team profile editor. */ ?>
+<form class="editor" method="post"><?= csrfField() ?><input type="hidden" name="action" value="profile"><label>团队展示标题<input name="title" maxlength="40" value="<?= e($profile['title']) ?>" required></label><label>副标题<input name="tagline" maxlength="100" value="<?= e($profile['tagline']) ?>" required></label><label>简介<textarea name="intro" maxlength="500" rows="5" required><?= e($profile['intro']) ?></textarea></label><button class="primary">保存资料</button></form>
