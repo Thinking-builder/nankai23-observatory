@@ -9,5 +9,5 @@
 <?php if (is_singular()): while (have_posts()): the_post(); ?><article><h1><?php the_title(); ?></h1><?php the_content(); ?></article><?php endwhile; else: ?>
 <h2>最新观测日志</h2><div class="entries"><?php while (have_posts()): the_post(); ?><article class="entry"><time><?= esc_html(get_the_date('Y-m-d')) ?></time><h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3><?php the_excerpt(); ?></article><?php endwhile ?></div>
 <?php the_posts_pagination(); endif ?>
-</main><footer><div class="wrap">观测影像素材 / NASA · ESA</div></footer>
+</main><footer><div class="wrap"><a href="https://science.nasa.gov/image-detail/orion-nebula-xlarge_web/">M42 影像 · NASA、ESA、M. Robberto 与 Hubble Orion Treasury Project Team</a></div></footer>
 <?php wp_footer(); ?></body></html>

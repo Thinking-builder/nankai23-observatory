@@ -1,6 +1,8 @@
 param([int]$Port = 8081)
 $ErrorActionPreference = 'Stop'
-Set-Location -LiteralPath (Join-Path $PSScriptRoot '../../..')
+$root = Join-Path $PSScriptRoot '../../..'
+if (-not (Test-Path (Join-Path $root 'public/assets/img/deep-field.jpg'))) { $root = $PSScriptRoot }
+Set-Location -LiteralPath $root
 $php = if (Test-Path runtime/php/php.exe) { (Resolve-Path runtime/php/php.exe).Path } else { (Get-Command php -ErrorAction Stop).Source }
 $ext = Join-Path (Split-Path -Parent $php) 'ext'
 $options = if (Test-Path (Join-Path $ext 'php_pdo_sqlite.dll')) { @('-d',"extension_dir=$ext",'-d','extension=pdo_sqlite','-d','extension=sqlite3','-d','extension=mbstring','-d','extension=openssl') } else { @() }
@@ -21,7 +23,9 @@ Copy-Item -LiteralPath "$plugins/sqlite-database-integration/db.copy" -Destinati
 $theme = 'runtime/wordpress/wp-content/themes/hour-angle'
 New-Item -ItemType Directory -Force $theme | Out-Null
 Copy-Item -Path "$PSScriptRoot/theme/*" -Destination $theme -Force
-Copy-Item -LiteralPath public/assets/img/deep-field.jpg -Destination $theme -Force
+if (Test-Path public/assets/img/deep-field.jpg) {
+    Copy-Item -LiteralPath public/assets/img/deep-field.jpg -Destination $theme -Force
+}
 if (-not (Test-Path runtime/wordpress/wp-config.php)) {
     Copy-Item -LiteralPath runtime/wordpress/wp-config-sample.php -Destination runtime/wordpress/wp-config.php
     $config = Get-Content -LiteralPath runtime/wordpress/wp-config.php -Raw

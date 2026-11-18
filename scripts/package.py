@@ -128,10 +128,10 @@ def personal_inputs(number, folder):
             (EVIDENCE / "admin-profile.png", "前后台布局/后台.png"),
         ]
     return [
-        *directory_files(folder / "theme", "WordPress主题/"),
-        (ROOT / "public/assets/img/deep-field.jpg", "WordPress主题/deep-field.jpg"),
-        (folder / "setup-wordpress.ps1", "重建脚本/setup-wordpress.ps1"),
-        (folder / "install-content.php", "重建脚本/install-content.php"),
+        *directory_files(folder / "theme", "WordPress实验/theme/"),
+        (ROOT / "public/assets/img/deep-field.jpg", "WordPress实验/theme/deep-field.jpg"),
+        (folder / "setup-wordpress.ps1", "WordPress实验/setup-wordpress.ps1"),
+        (folder / "install-content.php", "WordPress实验/install-content.php"),
     ]
 
 
@@ -174,15 +174,17 @@ def build():
     name = f"{prefix}项目展示{suffix}.pptx"
     build_presentation(DATA / "team" / name, identity, EVIDENCE)
     downloads["team-6"] = {"file": name, "title": "项目展示", "group": "team"}
+    manifest = DATA / "downloads.json"
+    previous = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
     recording = ROOT / "runtime" / "demo.mp4"
+    if not recording.is_file() and "team-7" in previous:
+        recording = DATA / "team" / checked_part(previous["team-7"]["file"])
     if recording.is_file():
         name = f"{prefix}录屏讲解{suffix}.mp4"
         target = DATA / "team" / name
         if not target.exists() or target.read_bytes() != recording.read_bytes():
             target.write_bytes(recording.read_bytes())
         downloads["team-7"] = {"file": name, "title": "录屏讲解", "group": "team"}
-    manifest = DATA / "downloads.json"
-    previous = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
     current_files = {(item["group"], item["file"]) for item in downloads.values()}
     for item in previous.values():
         group, filename = item["group"], item["file"]

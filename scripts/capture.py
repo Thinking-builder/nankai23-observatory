@@ -31,7 +31,7 @@ def request_log(response, name):
     payload = request.post_data or ""
     initial = f"{request.method} {request.url}\n{request_headers}\n\n{payload}"
     final = f"HTTP {response.status} {response.status_text}\n{response_headers}\n\n{data}\n"
-    (EVIDENCE / (name + ".txt")).write_text(initial + "\n\n" + final, encoding="utf-8")
+    (EVIDENCE / (name + ".txt")).write_text(initial + "\n\n" + final, encoding="utf-8", newline="\n")
 
 
 def exercise(page, mobile):

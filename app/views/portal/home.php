@@ -8,7 +8,7 @@
             <p><?= e($profile['tagline']) ?></p>
             <a class="button primary" href="#atlas">探索观测数据 <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="hero-meta"><span>NASA / ESA &nbsp; · &nbsp; 哈勃深空影像</span><span>UTC <?= e($atlas['stats']['latest']) ?></span></div>
+        <div class="hero-meta"><a href="https://science.nasa.gov/image-detail/orion-nebula-xlarge_web/" title="NASA, ESA, M. Robberto and the Hubble Space Telescope Orion Treasury Project Team">M42 猎户座大星云 · NASA / ESA ↗</a><span>UTC <?= e($atlas['stats']['latest']) ?></span></div>
     </div>
 </section>
 <section id="atlas" class="section atlas">

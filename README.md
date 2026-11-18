@@ -52,4 +52,6 @@ python scripts/package.py
 
 ## 素材
 
-首屏和 WordPress 主题使用 [NASA Image Library](https://images.nasa.gov/details/GSFC_20171208_Archive_e001522) 的哈勃图像。jQuery 3.7.1 最小化发行文件包含其 MIT 许可头。页面结构参考 [Bootstrap Album](https://getbootstrap.com/docs/5.3/examples/album/) 和 [Tabler 左侧导航布局](https://tabler.io/admin-template)。
+首屏和 WordPress 主题使用 NASA 发布的 M42 猎户座大星云影像。图像署名为 NASA、ESA、M. Robberto（STScI/ESA）和 Hubble Space Telescope Orion Treasury Project Team。[影像原页](https://science.nasa.gov/image-detail/orion-nebula-xlarge_web/)
+
+jQuery 3.7.1 最小化发行文件包含其 MIT 许可头。页面结构参考 [Bootstrap Album](https://getbootstrap.com/docs/5.3/examples/album/) 和 [Tabler 左侧导航布局](https://tabler.io/admin-template)。
