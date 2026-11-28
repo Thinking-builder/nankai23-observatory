@@ -1,5 +1,5 @@
 <?php /** Repeatable jQuery event and HTTP request exercises. */  $this->params['title'] = $title ?? '天文观测档案'; ?>
-<section class="section compact wrap"><span class="eyebrow">WEB LAB</span><h1>前端实验</h1>
+<section class="section compact wrap"><h1>前端实验</h1>
 <?php if ($readingQueue): ?>
 <p><a href="/lab">查看 M42 识别实验</a></p>
 <div class="lab-panel" id="queue-panel"><h2>M31 观测清单</h2>
