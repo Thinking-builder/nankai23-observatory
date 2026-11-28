@@ -190,7 +190,7 @@ def main():
             if not args.wordpress_only:
                 mobile = browser.new_page(viewport={"width": 390, "height": 795}, is_mobile=True, has_touch=True)
                 exercise(page, mobile)
-                url = (ROOT / "coursework/personal/02/prototype/index.html").as_uri()
+                url = (ROOT / "coursework/personal/欧阳子恒/02/prototype/index.html").as_uri()
                 page.goto(url)
                 save(page, "prototype")
                 page.get_by_text("星云", exact=True).click()

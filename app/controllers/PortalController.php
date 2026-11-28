@@ -55,7 +55,8 @@ final class PortalController
 
     public function lab(): void
     {
-        view('portal/lab', ['title'=>'Web 前端实验']);
+        $readingQueue = ($_GET['variant'] ?? '') === 'queue';
+        view('portal/lab', ['title'=>'Web 前端实验', 'readingQueue'=>$readingQueue]);
     }
 
     public function labApi(string $method): never

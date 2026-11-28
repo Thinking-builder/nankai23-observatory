@@ -1,51 +1,72 @@
 {
   "team-1": {
-    "file": "需求文档.pdf",
+    "file": "南开23级老兵_需求文档(2311819_2313212).pdf",
     "title": "需求文档",
     "group": "team"
   },
   "team-2": {
-    "file": "设计文档.pdf",
+    "file": "南开23级老兵_设计文档(2311819_2313212).pdf",
     "title": "设计文档",
     "group": "team"
   },
   "team-3": {
-    "file": "实现文档.pdf",
+    "file": "南开23级老兵_实现文档(2311819_2313212).pdf",
     "title": "实现文档",
     "group": "team"
   },
   "team-4": {
-    "file": "用户手册.pdf",
+    "file": "南开23级老兵_用户手册(2311819_2313212).pdf",
     "title": "用户手册",
     "group": "team"
   },
   "team-5": {
-    "file": "部署文档.pdf",
+    "file": "南开23级老兵_部署文档(2311819_2313212).pdf",
     "title": "部署文档",
     "group": "team"
   },
   "personal-1-1": {
-    "file": "作业1.zip",
+    "file": "作业1(2311819_王雨萌).zip",
     "title": "作业1 · Web 前端初探",
-    "group": "personal"
+    "group": "personal",
+    "owner": "王雨萌"
   },
   "personal-2-1": {
-    "file": "作业2.zip",
+    "file": "作业2(2311819_王雨萌).zip",
     "title": "作业2 · Web 前端设计",
-    "group": "personal"
+    "group": "personal",
+    "owner": "王雨萌"
   },
   "personal-3-1": {
-    "file": "作业3.zip",
+    "file": "作业3(2311819_王雨萌).zip",
     "title": "作业3 · 开源建站工具初试",
-    "group": "personal"
+    "group": "personal",
+    "owner": "王雨萌"
+  },
+  "personal-1-2": {
+    "file": "作业1(2313212_欧阳子恒).zip",
+    "title": "作业1 · Web 前端初探",
+    "group": "personal",
+    "owner": "欧阳子恒"
+  },
+  "personal-2-2": {
+    "file": "作业2(2313212_欧阳子恒).zip",
+    "title": "作业2 · Web 前端设计",
+    "group": "personal",
+    "owner": "欧阳子恒"
+  },
+  "personal-3-2": {
+    "file": "作业3(2313212_欧阳子恒).zip",
+    "title": "作业3 · 开源建站工具初试",
+    "group": "personal",
+    "owner": "欧阳子恒"
   },
   "team-6": {
-    "file": "项目展示.pptx",
+    "file": "南开23级老兵_项目展示(2311819_2313212).pptx",
     "title": "项目展示",
     "group": "team"
   },
   "team-7": {
-    "file": "录屏讲解.mp4",
+    "file": "南开23级老兵_录屏讲解(2311819_2313212).mp4",
     "title": "录屏讲解",
     "group": "team"
   }

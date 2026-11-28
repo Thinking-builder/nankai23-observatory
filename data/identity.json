@@ -1,1 +1,19 @@
-{"team":"","members":[{"name":"","student_id":"","role":"","contribution":""}]}
+{
+  "team": "南开23级老兵",
+  "members": [
+    {
+      "name": "王雨萌",
+      "student_id": "2311819",
+      "role": "组长",
+      "contribution": "",
+      "personal_source": "王雨萌"
+    },
+    {
+      "name": "欧阳子恒",
+      "student_id": "2313212",
+      "role": "组员",
+      "contribution": "",
+      "personal_source": "欧阳子恒"
+    }
+  ]
+}

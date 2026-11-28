@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "网页摘录夹",
+  "version": "1.0.0",
+  "description": "把当前网页的标题和链接保存为可复制的 Markdown 摘录。",
+  "permissions": ["activeTab", "storage"],
+  "action": {"default_popup": "popup.html", "default_title": "网页摘录夹"}
+}

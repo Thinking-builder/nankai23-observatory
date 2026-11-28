@@ -1,0 +1,11 @@
+<mxfile host="app.diagrams.net"><diagram id="receipt" name="访客留言回执"><mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="827"><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="nav" value="天文观测档案　　　　　　　　　　　　　　　　　填写留言" style="fillColor=#251e36;strokeColor=none;fontColor=#ffffff;fontSize=20;" vertex="1" parent="1"><mxGeometry x="90" y="70" width="980" height="62" as="geometry"/></mxCell>
+<mxCell id="heading" value="访客留言回执" style="text;align=left;fontSize=42;fontStyle=1;fontColor=#251e36;" vertex="1" parent="1"><mxGeometry x="110" y="157" width="500" height="60" as="geometry"/></mxCell>
+<mxCell id="intro" value="留言提交后进入审核，审核通过后才会在团队主页展示。" style="text;align=left;fontSize=17;" vertex="1" parent="1"><mxGeometry x="112" y="226" width="780" height="36" as="geometry"/></mxCell>
+<mxCell id="form" value="写下留言" style="rounded=1;arcSize=5;fillColor=#ffffff;strokeColor=#c9bbdf;align=left;verticalAlign=top;spacing=20;fontSize=25;" vertex="1" parent="1"><mxGeometry x="110" y="285" width="485" height="370" as="geometry"/></mxCell>
+<mxCell id="name" value="昵称" style="rounded=1;fillColor=#ffffff;strokeColor=#8a7b9e;align=left;spacing=12;fontSize=18;" vertex="1" parent="1"><mxGeometry x="134" y="360" width="434" height="47" as="geometry"/></mxCell>
+<mxCell id="body" value="留言内容" style="rounded=1;fillColor=#ffffff;strokeColor=#8a7b9e;align=left;verticalAlign=top;spacing=12;fontSize=18;" vertex="1" parent="1"><mxGeometry x="134" y="426" width="434" height="112" as="geometry"/></mxCell>
+<mxCell id="button" value="预览回执" style="rounded=1;fillColor=#513888;strokeColor=none;fontColor=#ffffff;fontSize=17;" vertex="1" parent="1"><mxGeometry x="134" y="557" width="127" height="43" as="geometry"/></mxCell>
+<mxCell id="receipt" value="回执预览&#xa;&#xa;1. 填写留言&#xa;2. 等待审核&#xa;3. 公开展示&#xa;&#xa;填写并提交表单后，在此查看预览。" style="rounded=1;arcSize=5;whiteSpace=wrap;fillColor=#ede5fb;strokeColor=#c9bbdf;align=left;verticalAlign=top;spacing=21;fontSize=21;" vertex="1" parent="1"><mxGeometry x="615" y="285" width="435" height="370" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

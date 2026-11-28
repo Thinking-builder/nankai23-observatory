@@ -1,0 +1,52 @@
+GET http://127.0.0.1:8080/lab/api?category=3
+Accept: application/json, text/javascript, */*; q=0.01
+Accept-Encoding: gzip, deflate, br, zstd
+Connection: keep-alive
+Host: 127.0.0.1:8080
+Referer: http://127.0.0.1:8080/lab?variant=queue
+Sec-Fetch-Dest: empty
+Sec-Fetch-Mode: cors
+Sec-Fetch-Site: same-origin
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+X-Requested-With: XMLHttpRequest
+sec-ch-ua: "HeadlessChrome";v="159", "Not/A)Brand";v="8", "Chromium";v="159"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "macOS"
+
+
+
+HTTP 200 OK
+Cache-Control: no-store, no-cache, must-revalidate
+Connection: close
+Content-Type: application/json; charset=utf-8
+Date: Sat, 28 Nov 2026 08:32:58 GMT
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Host: 127.0.0.1:8080
+Pragma: no-cache
+Referrer-Policy: same-origin
+X-Content-Type-Options: nosniff
+X-Powered-By: PHP/8.5.13
+
+{
+  "method": "GET",
+  "targets": [
+    {
+      "code": "M31",
+      "name": "仙女座星系",
+      "constellation": "仙女座",
+      "distance_ly": 2537000,
+      "category": "星系",
+      "color": "#a9b9ff",
+      "sessions": 2
+    },
+    {
+      "code": "M51",
+      "name": "涡状星系",
+      "constellation": "猎犬座",
+      "distance_ly": 31000000,
+      "category": "星系",
+      "color": "#a9b9ff",
+      "sessions": 2
+    }
+  ]
+}
