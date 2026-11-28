@@ -6,14 +6,16 @@
       "student_id": "2311819",
       "role": "组长",
       "contribution": "",
-      "personal_source": "王雨萌"
+      "personal_source": "王雨萌",
+      "responsibility": "项目统筹、前台页面与交互维护。"
     },
     {
       "name": "欧阳子恒",
       "student_id": "2313212",
       "role": "组员",
       "contribution": "",
-      "personal_source": "欧阳子恒"
+      "personal_source": "欧阳子恒",
+      "responsibility": "后台功能、数据库与部署维护。"
     }
   ]
 }

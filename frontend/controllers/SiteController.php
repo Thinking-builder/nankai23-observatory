@@ -26,6 +26,7 @@ class SiteController extends \yii\web\Controller
     {
         $portal = new Portal();
         return $this->render('home', [
+            'teamIdentity' => $this->teamIdentity(),
             'profile' => $portal->profile(), 'members' => $portal->members(),
             'posts' => $portal->posts(), 'messages' => $portal->messages(),
             'atlas' => $portal->atlas(), 'categories' => $portal->categories(),
@@ -91,6 +92,11 @@ class SiteController extends \yii\web\Controller
         return $this->asJson(['method' => 'POST', 'preview' => ['target' => $target, 'mode' => 'observation-preview']]);
     }
 
+    private function teamIdentity(): array
+    {
+        return json_decode(file_get_contents(dirname(__DIR__, 2) . '/data/identity.json'), true, 32, JSON_THROW_ON_ERROR);
+    }
+
     private function files(): array
     {
         return json_decode(file_get_contents(dirname(__DIR__, 2) . '/data/downloads.json'), true, 32, JSON_THROW_ON_ERROR);
@@ -98,7 +104,7 @@ class SiteController extends \yii\web\Controller
 
     public function actionDownloads()
     {
-        return $this->render('downloads', ['files' => $this->files(), 'title' => '作业下载']);
+        return $this->render('downloads', ['files' => $this->files(), 'title' => '作业下载', 'teamIdentity' => $this->teamIdentity()]);
     }
 
     public function actionDownload()

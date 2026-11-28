@@ -33,9 +33,9 @@ CREATE TABLE obs_admin_audit (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL R
 CREATE INDEX obs_sky_observations_date ON obs_sky_observations(observed_on);
 CREATE INDEX obs_portal_posts_status ON obs_portal_posts(status,published_at);
 CREATE INDEX obs_portal_messages_status ON obs_portal_messages(status,created_at);
-INSERT INTO obs_team_profile(id,title,tagline,intro) VALUES(1,'天文观测档案','将遥远的光，留在数据库里。','我们记录深空天体、整理观测日志，并将研究笔记开放给每位对夜空好奇的人。');
+INSERT INTO obs_team_profile(id,title,tagline,intro) VALUES(1,'天文观测档案','将遥远的光，留在数据库里。','南开23级老兵的互联网数据库开发课程项目。我们以天文观测档案为主题，展示团队协作、数据管理和前后台交互。');
 INSERT INTO obs_team_roles VALUES(1,'观测记录'),(2,'数据整理'),(3,'影像处理');
-INSERT INTO obs_team_members VALUES(1,1,'林以星','整理深空目标的观测时段与现场记录。','LX',1,'active'),(2,2,'顾远','负责图表、天体目录与观测数据归档。','GY',2,'active'),(3,3,'沈望舒','处理成像素材并撰写图像说明。','SW',3,'active');
+INSERT INTO obs_team_members VALUES(1,1,'林以星','整理深空目标的观测时段与现场记录。','LX',1,'hidden'),(2,2,'顾远','负责图表、天体目录与观测数据归档。','GY',2,'hidden'),(3,3,'沈望舒','处理成像素材并撰写图像说明。','SW',3,'hidden');
 INSERT INTO obs_team_links VALUES(1,1,'项目笔记','#notes'),(2,2,'数据总览','#atlas'),(3,3,'观测图像','#top');
 INSERT INTO obs_sky_categories VALUES(1,'星云','#f1a479'),(2,'星团','#87e8cd'),(3,'星系','#a9b9ff');
 INSERT INTO obs_sky_targets VALUES(1,1,'M42','猎户座大星云','猎户座',1344),(2,2,'M45','昴星团','金牛座',444),(3,3,'M31','仙女座星系','仙女座',2537000),(4,1,'M8','礁湖星云','人马座',4100),(5,3,'M51','涡状星系','猎犬座',31000000),(6,2,'M13','武仙座球状星团','武仙座',25000);
@@ -44,4 +44,6 @@ INSERT INTO obs_portal_posts VALUES(1,1,'猎户座重新升起','从 M42 开始�
 INSERT INTO obs_portal_tags VALUES(1,'现场笔记'),(2,'数据归档'),(3,'影像');
 INSERT INTO obs_portal_post_tags VALUES(1,1),(2,2),(3,3);
 INSERT INTO obs_portal_messages(id,name,body,status,created_at) VALUES(1,'夜空访客','期待下一次观测记录。','approved','2026-11-15 10:00:00');
+INSERT INTO obs_team_roles VALUES(4,'组长'),(5,'组员');
+INSERT INTO obs_team_members VALUES(4,4,'王雨萌','项目统筹、前台页面与交互维护。','WYM',0,'active'),(5,5,'欧阳子恒','后台功能、数据库与部署维护。','OY',1,'active');
 COMMIT;

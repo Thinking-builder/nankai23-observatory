@@ -23,7 +23,7 @@ final class Portal extends SqlModel
 
     public function posts(?int $id = null): array
     {
-        $sql = "SELECT p.*,m.name AS author,GROUP_CONCAT(t.name, ' / ') AS tags
+        $sql = "SELECT p.*,m.name AS author,CASE WHEN m.name IN ('林以星','顾远','沈望舒') THEN 1 ELSE 0 END AS demo_author,GROUP_CONCAT(t.name, ' / ') AS tags
             FROM obs_portal_posts p JOIN obs_team_members m ON m.id=p.author_id
             LEFT JOIN obs_portal_post_tags pt ON pt.post_id=p.id LEFT JOIN obs_portal_tags t ON t.id=pt.tag_id
             WHERE p.status='published'" . ($id === null ? '' : ' AND p.id=?') . ' GROUP BY p.id ORDER BY p.published_at DESC,p.id DESC LIMIT 12';

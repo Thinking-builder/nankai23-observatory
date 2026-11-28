@@ -98,7 +98,7 @@ def exercise(page, mobile):
     expect(public.get_by_text("把观测数据带回地球", exact=True)).to_be_visible()
 
     page.get_by_role("link", name="个人介绍").click()
-    page.get_by_role("link", name="林以星").click()
+    page.get_by_role("link", name="王雨萌").click()
     page.get_by_label("简介").fill("演示更新：负责观测时段和原始记录。")
     page.get_by_role("button", name="保存成员").click()
     expect(page.get_by_text("已保存。", exact=True)).to_be_visible()

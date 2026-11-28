@@ -4,6 +4,7 @@
     <div class="wrap hero-inner">
         <div class="hero-copy">
             <span class="eyebrow"><i></i> DEEP FIELD / 观测集</span>
+            <div class="team-signature"><?= e($teamIdentity['team']) ?><span>互联网数据库开发课程项目</span></div>
             <h1><?= e($profile['title']) ?></h1>
             <p><?= e($profile['tagline']) ?></p>
             <a class="button primary" href="#atlas">探索观测数据 <span aria-hidden="true">↓</span></a>
@@ -11,12 +12,17 @@
         <div class="hero-meta"><a href="https://science.nasa.gov/image-detail/orion-nebula-xlarge_web/" title="NASA, ESA, M. Robberto and the Hubble Space Telescope Orion Treasury Project Team">M42 猎户座大星云 · NASA / ESA ↗</a><span>UTC <?= e($atlas['stats']['latest']) ?></span></div>
     </div>
 </section>
+<section id="team" class="section"><div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">THE TEAM</span><h2><?= e($teamIdentity['team']) ?></h2></div><p><?= e($profile['intro']) ?></p></div>
+    <div class="members"><?php foreach ($members as $member): ?><article class="member"><div class="initials" aria-hidden="true"><?= e($member['initials']) ?></div><span><?= e($member['role']) ?></span><h3><?= e($member['name']) ?></h3><?php foreach ($teamIdentity['members'] as $person): if ($person['name'] === $member['name']): ?><p class="student-id">学号 <?= e($person['student_id']) ?></p><?php endif; endforeach ?><p><?= e($member['bio']) ?></p><div><?php foreach ($member['links'] as $link): if (!preg_match('~^#[a-z-]+$~D', $link['url'])) continue; ?><a href="<?= e($link['url']) ?>"><?= e($link['label']) ?> ↗</a><?php endforeach ?></div></article><?php endforeach ?></div>
+</div></section>
 <section id="atlas" class="section atlas">
     <div class="wrap">
         <div class="section-head">
             <div><span class="eyebrow">OBSERVATION DATA</span><h2>深空观测台</h2></div>
             <div class="segments" aria-label="天体分类"><button type="button" data-category="" aria-pressed="true">全部</button><?php foreach ($categories as $category): ?><button type="button" data-category="<?= e($category['id']) ?>" aria-pressed="false"><?= e($category['name']) ?></button><?php endforeach ?></div>
         </div>
+        <p class="data-notice">初始观测日期、场次与时长为课程演示数据，用于展示分类查询和动态图表。</p>
         <div class="metrics" aria-live="polite">
             <div><span>收录天体</span><strong id="count-targets"><?= count($atlas['targets']) ?></strong><small>个</small></div>
             <div><span>观测场次</span><strong id="count-sessions"><?= e($atlas['stats']['sessions']) ?></strong><small>场</small></div>
@@ -32,13 +38,10 @@
         </tbody></table></div>
     </div>
 </section>
-<section id="team" class="section"><div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">THE TEAM</span><h2>观测成员</h2></div><p><?= e($profile['intro']) ?></p></div>
-    <div class="members"><?php foreach ($members as $member): ?><article class="member"><div class="initials" aria-hidden="true"><?= e($member['initials']) ?></div><span><?= e($member['role']) ?></span><h3><?= e($member['name']) ?></h3><p><?= e($member['bio']) ?></p><div><?php foreach ($member['links'] as $link): if (!preg_match('~^#[a-z-]+$~D', $link['url'])) continue; ?><a href="<?= e($link['url']) ?>"><?= e($link['label']) ?> ↗</a><?php endforeach ?></div></article><?php endforeach ?></div>
-</div></section>
 <section id="notes" class="section"><div class="wrap">
     <div class="section-head"><div><span class="eyebrow">FIELD NOTES</span><h2>观测笔记</h2></div></div>
-    <div class="notes"><?php foreach ($posts as $post): ?><a class="note-row" href="/notes/<?= e($post['id']) ?>"><time><?= e(substr($post['published_at'],0,10)) ?></time><div><h3><?= e($post['title']) ?></h3><p><?= e($post['summary']) ?></p></div><span><?= e($post['tags'] ?? '观测笔记') ?> ↗</span></a><?php endforeach ?></div>
+    <p class="data-notice">初始笔记为示例内容。林以星、顾远、沈望舒是虚构演示作者，与上方课程团队成员分别标识。</p>
+    <div class="notes"><?php foreach ($posts as $post): ?><a class="note-row" href="/notes/<?= e($post['id']) ?>"><time><?= e(substr($post['published_at'],0,10)) ?></time><div><h3><?= e($post['title']) ?></h3><p><?= e($post['summary']) ?></p><small class="note-author"><?= $post['demo_author'] ? '演示作者' : '作者' ?> · <?= e($post['author']) ?></small></div><span><?= e($post['tags'] ?? '观测笔记') ?> ↗</span></a><?php endforeach ?></div>
 </div></section>
 <section id="contact" class="section"><div class="wrap">
     <div class="section-head"><div><span class="eyebrow">VISITOR LOG</span><h2>访客留言</h2></div></div>
