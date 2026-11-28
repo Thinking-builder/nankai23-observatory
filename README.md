@@ -1,66 +1,59 @@
 # 天文观测档案
 
-互联网数据库开发课程作业。公开站点展示团队成员、天体目录、动态观测图表、公开笔记和访客留言，后台可维护团队信息、发布笔记、审核留言、登记观测。
+南开23级老兵的互联网数据库开发课程项目。组长王雨萌（2311819），组员欧阳子恒（2313212）。
+
+项目使用 Yii2 2.0.55 的 Advanced 前后台结构、SQLite 与原有页面样式。迁移前的完整版本为 Git 提交 8c6905b，本次迁移位于 migration/yii2-advanced 分支。
 
 ## 启动
 
-在项目根目录打开 PowerShell。
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
-```
-
-脚本使用现有 PHP，或下载便携 PHP 8.4 x64，随后提示创建本地管理员并启动站点。公开站点为 <http://127.0.0.1:8080/>，后台为 <http://127.0.0.1:8080/admin>，实验为 <http://127.0.0.1:8080/lab>，交付文件为 <http://127.0.0.1:8080/downloads>。重复启动可直接运行 `powershell -ExecutionPolicy Bypass -File .\scripts\serve.ps1`。退出服务时按 Ctrl+C。
-
-macOS 或 Linux 上，准备启用 PDO SQLite、SQLite3 和 mbstring 的 PHP 后，在项目根目录运行：
+准备 PHP 8.2 以上版本及 PDO SQLite、mbstring、intl、DOM、cURL 扩展，并安装 Composer。本次已在 macOS PHP 8.5 上运行验证。
 
 ```sh
-php -S 127.0.0.1:8080 -t public public/router.php
+composer install --prefer-dist
+php init --env=Development
+php yii migrate --interactive=0
+sh scripts/serve.sh
 ```
 
-WordPress 个人作业使用独立服务和数据库。
+自定义 PHP 路径可设置 PHP_BIN。当前机器可使用 `PHP_BIN="$PWD/runtime/php-conda/bin/php" sh scripts/serve.sh`。Windows 可运行 `powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1` 完成依赖、初始化、建库、管理员创建和启动，重复运行使用 scripts/serve.ps1。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\coursework\personal\03\setup-wordpress.ps1
-```
+主站为 http://127.0.0.1:8080/，后台为 http://127.0.0.1:8083/admin，原 /admin 路径自动跳转。实验为 /lab 和 /lab?variant=queue，作业下载为 /downloads。
 
-WordPress 地址为 <http://127.0.0.1:8081/>，后台账号为 `journal`，密码在首次运行时输入。
-王雨萌版可执行同一脚本并附加 `-Source ".\coursework\personal\王雨萌\03"`，使用独立的目录和 SQLite 数据库，地址为 <http://127.0.0.1:8082/>。
+首次创建管理员时，在当前终端设置 OBS_ADMIN_PASSWORD，然后运行 `php yii admin/create 用户名`，完成后清除变量。已有账号的密码哈希和业务数据可直接沿用。初始化会生成本机 Cookie 签名密钥，运行 `php init --env=Production` 可切换生产环境。
 
-## 文件布局
+## Yii2 结构
 
-| 路径 | 内容 |
+| 目录 | 内容 |
 | --- | --- |
-| `public/` | HTTP 入口、路由和静态资源 |
-| `app/models/` | 前后台数据库查询及事务 |
-| `app/controllers/` | HTTP 请求、权限和表单验证 |
-| `app/views/` | 前台、后台、共享布局 |
-| `data/install.sql` | 13 个关系表和演示数据 |
-| `data/personal/` | 两人各三项个人作业 ZIP |
-| `data/team/` | 五份团队 PDF、展示 PPTX 和录屏 |
-| `coursework/` | 个人作业代码、证据、团队文档源文件 |
-| `scripts/` | 部署、构建和演示脚本 |
-| `local/`、`runtime/` | 本地数据库、PHP、WordPress 和构建工具 |
+| common/config/ | 数据库、会话、身份、日志与本机配置 |
+| common/models/ | Portal、Admin 查询和事务，User ActiveRecord 身份 |
+| frontend/ | 公开控制器、视图、AssetBundle 与 web 入口 |
+| backend/ | 后台控制器、登录表单、视图、AssetBundle 与 web 入口 |
+| console/ | 数据库 Migration 和管理员创建命令 |
+| data/ | install.sql、团队 PDF、个人 ZIP 与下载清单 |
+| coursework/personal/ | 按姓名保存实验、证据、Markdown 源稿及 PDF |
+| coursework/team/ | 五份团队文档源稿与任务看板 |
+| local/ | 本机数据库与环境配置，排除于版本控制 |
+| runtime/ | 构建环境、迁移前数据库备份和临时验收产物 |
 
-## 填写身份与更新产物
+Yii 数据库组件启用外键与超时等待。新环境的 `yii migrate` 建立 13 张业务表及演示记录，已有库会先核对结构，再记入迁移历史，业务记录保持原值。迁移历史使用额外的 migration 表。数据库路径可通过 OBS_DATABASE 覆盖，默认配置位于 common/config/main-local.php。
 
-`data/identity.json` 已登记王雨萌和欧阳子恒。提交前填写队名、学号、组长及实际分工。欧阳子恒版沿用 `coursework/personal/欧阳子恒/01–03` 的现有实验，王雨萌版在 `coursework/personal/王雨萌/`，分别使用 M42 识别和 M31 清单实验。
+开发环境提供本机 Gii（/gii）和 Debug（/debug）。设置 OBS_DEBUG_TOOLBAR=1 可显示调试工具栏。生产环境不加载这两个模块。前后台端口可通过 OBS_FRONTEND_PORT、OBS_BACKEND_PORT 调整，跨应用链接可用 OBS_FRONTEND_URL、OBS_BACKEND_URL 配置。
 
-```powershell
+## 个人作业和文档
+
+WordPress 独立使用 8081 与 8082。欧阳子恒版安装入口为 coursework/personal/欧阳子恒/03/setup-wordpress.ps1，王雨萌版为 coursework/personal/王雨萌/03/setup-wordpress.ps1。各自安装到独立目录和数据库。
+
+```sh
 python -m pip install -r scripts/requirements.txt
+python -m playwright install chromium
 python scripts/package.py
 ```
 
-修改身份后重新运行打包命令，生成团队文档、演示 PPT、个人 ZIP 与网页下载清单。请在提交前核实每位组员对应的 Model、View、Controller 文件及工作量。历史提交使用本机 Git 配置。
+各项报告 PDF 位于 coursework/personal/姓名/01–03/报告.pdf。个人 ZIP 在 data/personal，每人合集在 runtime/个人作业。团队 PDF、展示文件与录屏在 data/team。打包会按 data/identity.json 生成学号及姓名文件名，并同步更新站点下载清单。
 
-只更新个人作业时运行 `python scripts/package.py --personal-only`。网站按姓名显示各自三项下载。每人的合集在 `runtime/个人作业/`，每项单独提交的 ZIP 在 `data/personal/`。填写学号后，文件名按课件规则生成，例如 `作业1(学号_姓名).zip`。构建 PDF 可使用 Windows 上的 Edge 或 `python -m playwright install chromium` 安装的 Chromium。
-
-## 课程实现
-
-按照讲义 L5 的“前缀_模块_实体”、状态字段、日期和关系设计建表，使用 L6 的 Model、View、Controller 和独立前后台布局。项目使用原生 PHP MVC、PDO 与 SQLite，课程示例中的 Yii2 用于理解分层与请求调试。运行环境和恢复步骤见部署文档。演示数据为课程示例。
+讲义中的表前缀、关系、状态和日期设计在 data/install.sql 中保留。Yii2 MVC、前后台布局、资产管理、CSRF、身份认证、日志和 Migration 已接入。成员实际编写的文件及工作量需由本人核实，避免把维护分工当成个人创作记录。
 
 ## 素材
 
-首屏和 WordPress 主题使用 NASA 发布的 M42 猎户座大星云影像。图像署名为 NASA、ESA、M. Robberto（STScI/ESA）和 Hubble Space Telescope Orion Treasury Project Team。[影像原页](https://science.nasa.gov/image-detail/orion-nebula-xlarge_web/)
-
-jQuery 3.7.1 最小化发行文件包含其 MIT 许可头。页面结构参考 [Bootstrap Album](https://getbootstrap.com/docs/5.3/examples/album/) 和 [Tabler 左侧导航布局](https://tabler.io/admin-template)。
+首屏和 WordPress 主题使用 NASA 的 M42 猎户座大星云影像，署名 NASA、ESA、M. Robberto（STScI/ESA）和 Hubble Space Telescope Orion Treasury Project Team。影像来源为 https://science.nasa.gov/image-detail/orion-nebula-xlarge_web/ 。jQuery 保留 MIT 许可头，Yii2 依赖及许可证由 Composer 管理。

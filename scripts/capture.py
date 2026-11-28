@@ -9,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "coursework" / "evidence"
-SITE = "http://127.0.0.1:8080"
+SITE = os.environ.get("OBS_SITE_URL", "http://127.0.0.1:8080")
 WORDPRESS = "http://127.0.0.1:8081"
 EDGE = Path(os.environ.get("ProgramFiles(x86)", "")) / "Microsoft/Edge/Application/msedge.exe"
 
@@ -23,7 +23,7 @@ def request_log(response, name):
     safe_headers = lambda entries: [
         (item["name"], item["value"])
         for item in entries
-        if item["name"].lower() not in {"cookie", "set-cookie", "authorization"}
+        if item["name"].lower() not in {"cookie", "set-cookie", "authorization", "x-csrf-token"}
     ]
     request_headers = "\n".join(f"{key}: {value}" for key, value in safe_headers(request.headers_array()))
     response_headers = "\n".join(f"{key}: {value}" for key, value in safe_headers(response.headers_array()))
@@ -71,8 +71,10 @@ def exercise(page, mobile):
         expect(page.locator("#lab-output")).to_contain_text(f"{method} · HTTP 200")
         request_log(event.value, "lab-" + method.lower())
         save(page, "lab-" + method.lower())
-    assert page.request.post(SITE + "/lab/api", data={"target": "invalid"}).status == 400
-    assert page.request.post(SITE + "/message", form={"name": "check", "body": "check"}).status == 403
+    assert page.request.post(SITE + "/lab/api", data={"target": "invalid"}, headers={
+        "X-CSRF-Token": page.locator('meta[name=csrf-token]').get_attribute("content"),
+    }).status == 400
+    assert page.request.post(SITE + "/message", form={"name": "check", "body": "check"}).status == 400
 
     page.goto(SITE + "/#contact")
     page.get_by_label("昵称").fill("演示访客")
@@ -180,7 +182,7 @@ def main():
     snapshot = ROOT / "runtime/evidence-snapshot.sqlite"
     with sqlite3.connect(ROOT / "local/observatory.sqlite") as db, sqlite3.connect(snapshot) as temp:
         db.backup(temp)
-        assert db.execute("SELECT count(*) FROM sqlite_master WHERE type='table'").fetchone()[0] == 13
+        assert db.execute("SELECT count(*) FROM sqlite_master WHERE type='table' AND name LIKE 'obs_%'").fetchone()[0] == 13
         assert not db.execute("PRAGMA foreign_key_check").fetchall()
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=str(EDGE) if EDGE.exists() else None)

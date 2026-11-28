@@ -69,7 +69,7 @@ def build_presentation(path, identity, evidence):
     screenshot(deck, "后台 / OPERATIONS", "发布和审核在后台闭环", evidence / "admin-moderation.png",
                "维护团队及成员资料\n\n草稿、公开两种笔记状态\n\n留言先审核，再公开\n\n管理动作写入审计表")
 
-    model = make_slide(deck, "架构 / PHP MVC", "从浏览器到 13 张关系表")
+    model = make_slide(deck, "架构 / Yii2 Advanced", "从浏览器到 13 张业务表")
     for index, (title, detail) in enumerate([
         ("控制器", "请求路由\n权限校验\n表单验证"),
         ("模型", "PDO 查询\n写入事务\nSQL 聚合"),

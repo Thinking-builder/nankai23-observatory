@@ -7,7 +7,7 @@ if ($Port -eq 0) { $Port = if ($site) { $site.port } else { 8081 } }
 $themeName = if ($site) { $site.theme } else { 'hour-angle' }
 $wp = if ($site) { "runtime/wordpress-$themeName" } else { 'runtime/wordpress' }
 $root = Join-Path $PSScriptRoot '../../../..'
-if (-not (Test-Path (Join-Path $root 'public/assets/img/deep-field.jpg'))) { $root = $PSScriptRoot }
+if (-not (Test-Path (Join-Path $root 'frontend/web/assets/img/deep-field.jpg'))) { $root = $PSScriptRoot }
 Set-Location -LiteralPath $root
 $php = if (Test-Path runtime/php/php.exe) { (Resolve-Path runtime/php/php.exe).Path } else { (Get-Command php -ErrorAction Stop).Source }
 $ext = Join-Path (Split-Path -Parent $php) 'ext'
@@ -37,8 +37,8 @@ Copy-Item -LiteralPath "$plugins/sqlite-database-integration/db.copy" -Destinati
 $theme = "$wp/wp-content/themes/$themeName"
 New-Item -ItemType Directory -Force $theme | Out-Null
 Copy-Item -Path "$Source/theme/*" -Destination $theme -Force
-if ($themeName -eq 'hour-angle' -and (Test-Path public/assets/img/deep-field.jpg)) {
-    Copy-Item -LiteralPath public/assets/img/deep-field.jpg -Destination $theme -Force
+if ($themeName -eq 'hour-angle' -and (Test-Path frontend/web/assets/img/deep-field.jpg)) {
+    Copy-Item -LiteralPath frontend/web/assets/img/deep-field.jpg -Destination $theme -Force
 }
 if (-not (Test-Path "$wp/wp-config.php")) {
     Copy-Item -LiteralPath "$wp/wp-config-sample.php" -Destination "$wp/wp-config.php"

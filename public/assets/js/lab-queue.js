@@ -14,7 +14,7 @@ $('[data-method]').on('click', async function () {
     try {
         const request = method === 'GET'
             ? $.ajax({url: '/lab/api', data: {category: 3}, dataType: 'json'})
-            : $.ajax({url: '/lab/api', method: 'POST', contentType: 'application/json',
+            : $.ajax({url: '/lab/api', method: 'POST', contentType: 'application/json', headers: {'X-CSRF-Token': document.querySelector('meta[name=csrf-token]').content},
                 data: JSON.stringify({target: 'M31'}), dataType: 'json'});
         const response = await request;
         output.text(method + ' · HTTP ' + request.status + '\n' + JSON.stringify(response, null, 2));

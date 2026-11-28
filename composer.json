@@ -1,0 +1,10 @@
+{
+  "name": "nankai23/observatory",
+  "description": "Observatory coursework using the Yii2 Advanced application structure",
+  "type": "project",
+  "require": {"php": ">=8.2", "yiisoft/yii2": "^2.0.53"},
+  "require-dev": {"yiisoft/yii2-debug": "^2.1", "yiisoft/yii2-gii": "^2.2"},
+  "repositories": [{"type": "composer", "url": "https://asset-packagist.org"}],
+  "autoload": {"psr-4": {"common\\": "common/", "frontend\\": "frontend/", "backend\\": "backend/", "console\\": "console/"}},
+  "config": {"allow-plugins": {"yiisoft/yii2-composer": true}, "sort-packages": true}
+}

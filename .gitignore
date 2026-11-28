@@ -3,3 +3,11 @@
 /互联网数据库开发所有作业.pptx
 /互联网数据库开发L5-L8_2026.pdf
 __pycache__/
+/vendor/
+/common/config/cookie-key.php
+/frontend/runtime/
+/backend/runtime/
+/console/runtime/
+/frontend/web/assets/????????/
+/backend/web/assets/????????/
+.DS_Store

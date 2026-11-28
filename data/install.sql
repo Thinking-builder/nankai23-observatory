@@ -2,20 +2,33 @@
 PRAGMA foreign_keys = ON;
 BEGIN;
 -- Team profile and presentation
+-- 团队对外资料
 CREATE TABLE obs_team_profile (id INTEGER PRIMARY KEY CHECK(id=1), title TEXT NOT NULL, tagline TEXT NOT NULL, intro TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+-- 成员角色
 CREATE TABLE obs_team_roles (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);
+-- 团队成员
 CREATE TABLE obs_team_members (id INTEGER PRIMARY KEY, role_id INTEGER NOT NULL REFERENCES obs_team_roles(id), name TEXT NOT NULL, bio TEXT NOT NULL, initials TEXT NOT NULL, sort_order INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','hidden')));
+-- 成员链接
 CREATE TABLE obs_team_links (id INTEGER PRIMARY KEY, member_id INTEGER NOT NULL REFERENCES obs_team_members(id) ON DELETE CASCADE, label TEXT NOT NULL, url TEXT NOT NULL);
 -- Observatory catalog and log
+-- 天体分类
 CREATE TABLE obs_sky_categories (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, color TEXT NOT NULL);
+-- 天体目录
 CREATE TABLE obs_sky_targets (id INTEGER PRIMARY KEY, category_id INTEGER NOT NULL REFERENCES obs_sky_categories(id), code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, constellation TEXT NOT NULL, distance_ly INTEGER NOT NULL CHECK(distance_ly>=0));
+-- 观测日志
 CREATE TABLE obs_sky_observations (id INTEGER PRIMARY KEY, target_id INTEGER NOT NULL REFERENCES obs_sky_targets(id), member_id INTEGER NOT NULL REFERENCES obs_team_members(id), observed_on TEXT NOT NULL, duration_min INTEGER NOT NULL CHECK(duration_min>0), notes TEXT NOT NULL);
 -- Publication, comments and access
+-- 观测笔记
 CREATE TABLE obs_portal_posts (id INTEGER PRIMARY KEY, author_id INTEGER NOT NULL REFERENCES obs_team_members(id), title TEXT NOT NULL, summary TEXT NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published')), published_at TEXT, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+-- 笔记标签
 CREATE TABLE obs_portal_tags (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);
+-- 笔记标签关联
 CREATE TABLE obs_portal_post_tags (post_id INTEGER NOT NULL REFERENCES obs_portal_posts(id) ON DELETE CASCADE, tag_id INTEGER NOT NULL REFERENCES obs_portal_tags(id) ON DELETE CASCADE, PRIMARY KEY(post_id,tag_id));
+-- 访客留言
 CREATE TABLE obs_portal_messages (id INTEGER PRIMARY KEY, name TEXT NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','hidden')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+-- 管理员账户
 CREATE TABLE obs_admin_users (id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+-- 管理操作审计
 CREATE TABLE obs_admin_audit (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES obs_admin_users(id), action TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX obs_sky_observations_date ON obs_sky_observations(observed_on);
 CREATE INDEX obs_portal_posts_status ON obs_portal_posts(status,published_at);

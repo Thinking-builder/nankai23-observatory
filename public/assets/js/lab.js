@@ -9,7 +9,7 @@ $('#lab-switch').on('click', function () {
 $('[data-method]').on('click', async function () {
     const method = this.dataset.method;
     const options = method === 'POST'
-        ? { method, headers: {'Content-Type': 'application/json'}, body: JSON.stringify({target: 'M42'}) }
+        ? { method, headers: {'Content-Type': 'application/json', 'X-CSRF-Token': document.querySelector('meta[name=csrf-token]').content}, body: JSON.stringify({target: 'M42'}) }
         : { method };
     $('#lab-output').text('请求中…');
     try {

@@ -136,15 +136,15 @@ def personal_inputs(number, folder, evidence_dir, extension):
         evidence = [(img, "证据/" + img.name) for img in sorted(evidence_dir.glob("lab-*"))]
         evidence += [(img, "证据/" + img.name) for img in sorted(evidence_dir.glob("extension-*.png"))]
         lab = "lab.js" if folder.parent.name == "欧阳子恒" else "lab-queue.js"
-        return [(extension, "插件/extension.zip"), (ROOT / "public/assets/js" / lab, "实验/" + lab), *evidence]
+        return [(extension, "插件/extension.zip"), (ROOT / "frontend/web/assets/js" / lab, "实验/" + lab), *evidence]
     if number == 2:
         prototype = directory_files(folder / "prototype", "原型/")
         if folder.parent.name == "王雨萌":
             return prototype + [(img, "证据/" + img.name) for img in sorted(evidence_dir.glob("prototype*.png"))]
         return [
             *prototype,
-            (ROOT / "public/assets/css/site.css", "前后台布局/site.css"),
-            (ROOT / "public/assets/css/admin.css", "前后台布局/admin.css"),
+            (ROOT / "frontend/web/assets/css/site.css", "前后台布局/site.css"),
+            (ROOT / "backend/web/assets/css/admin.css", "前后台布局/admin.css"),
             (EVIDENCE / "site-home.png", "前后台布局/前台.png"),
             (EVIDENCE / "admin-profile.png", "前后台布局/后台.png"),
         ]
@@ -156,7 +156,7 @@ def personal_inputs(number, folder, evidence_dir, extension):
     if (folder / "site.json").is_file():
         inputs.append((folder / "site.json", "WordPress实验/site.json"))
     else:
-        inputs.append((ROOT / "public/assets/img/deep-field.jpg", "WordPress实验/theme/deep-field.jpg"))
+        inputs.append((ROOT / "frontend/web/assets/img/deep-field.jpg", "WordPress实验/theme/deep-field.jpg"))
     return inputs + [(img, "证据/" + img.name) for img in sorted(evidence_dir.glob("wordpress-*.png"))]
 
 
@@ -225,6 +225,17 @@ def build(personal_only=False):
         for shape in deck.slides[0].shapes:
             if shape.has_text_frame and shape.text.startswith("队名 "):
                 shape.text = "队名 " + identity["team"] + "\n组员 " + "、".join(m["name"] for m in members)
+        for slide in deck.slides:
+            for shape in slide.shapes:
+                if shape.has_text_frame:
+                    if "架构 / PHP MVC" in shape.text:
+                        shape.text = shape.text.replace("架构 / PHP MVC", "架构 / Yii2 Advanced")
+                    if shape.text.startswith("组长 "):
+                        shape.text = "组长 " + "、".join(m["name"] for m in members if m["role"] == "组长")
+                    if shape.text == "王雨萌" or shape.text.startswith("王雨萌 / "):
+                        shape.text = "王雨萌 / 2311819 / 组长"
+                    if shape.text == "欧阳子恒" or shape.text.startswith("欧阳子恒 / "):
+                        shape.text = "欧阳子恒 / 2313212 / 组员"
         deck.save(DATA / "team" / name)
         downloads["team-6"] = {"file": name, "title": "项目展示", "group": "team"}
         recording = ROOT / "runtime" / "demo.mp4"

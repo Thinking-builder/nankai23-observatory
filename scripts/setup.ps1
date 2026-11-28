@@ -16,6 +16,17 @@ else {
 }
 $ext = Join-Path (Split-Path -Parent $php) 'ext'
 $options = if (Test-Path (Join-Path $ext 'php_pdo_sqlite.dll')) { @('-d', "extension_dir=$ext", '-d', 'extension=pdo_sqlite', '-d', 'extension=mbstring') } else { @() }
+if (-not (Test-Path vendor/autoload.php)) {
+    if (-not (Test-Path runtime/composer.phar)) {
+        Invoke-WebRequest -Uri 'https://getcomposer.org/download/latest-stable/composer.phar' -OutFile runtime/composer.phar -UseBasicParsing
+    }
+    & $php @options runtime/composer.phar install --prefer-dist --no-interaction
+    if ($LASTEXITCODE -ne 0) { throw 'Composer installation failed.' }
+}
+& $php @options init --env=Development
+if ($LASTEXITCODE -ne 0) { throw 'Yii initialization failed.' }
+& $php @options yii migrate --interactive=0
+if ($LASTEXITCODE -ne 0) { throw 'Yii migration failed.' }
 $user = Read-Host 'Administrator username'
 $secret = Read-Host 'Administrator password (12 or more characters)' -AsSecureString
 $env:OBS_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new('', $secret).Password
