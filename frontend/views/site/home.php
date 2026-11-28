@@ -1,6 +1,6 @@
 <?php /** Team landing page, observation dashboard and visitor wall. */  $this->params['title'] = $profile['title']; ?>
 <section class="hero">
-    <div class="hero-photo" role="img" aria-label="猎户座大星云影像的黑白展示"></div>
+    <div class="hero-photo" role="img" aria-label="猎户座大星云的原彩影像"></div>
     <div class="wrap hero-inner">
         <div class="hero-copy">
 
@@ -9,7 +9,7 @@
             <p><?= e($profile['tagline']) ?></p>
             <a class="button primary" href="#atlas">探索观测数据 </a>
         </div>
-        <div class="hero-meta"><a href="https://science.nasa.gov/image-detail/orion-nebula-xlarge_web/" title="NASA, ESA, M. Robberto and the Hubble Space Telescope Orion Treasury Project Team">M42 猎户座大星云，NASA / ESA（黑白展示）</a><span>UTC <?= e($atlas['stats']['latest']) ?></span></div>
+        <div class="hero-meta"><a href="https://science.nasa.gov/image-detail/orion-nebula-xlarge_web/" title="NASA, ESA, M. Robberto and the Hubble Space Telescope Orion Treasury Project Team">M42 猎户座大星云，NASA / ESA</a><span>UTC <?= e($atlas['stats']['latest']) ?></span></div>
     </div>
 </section>
 <section id="team" class="section"><div class="wrap">

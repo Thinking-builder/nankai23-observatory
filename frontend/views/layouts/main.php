@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#101510">
 <title><?= e($this->params['title'] ?? '天文观测档案') ?></title>
 
+<?php if (Yii::$app->controller->route === 'site/index'): ?>
+<link rel="preload" href="/assets/fonts/wenkai/medium-title.woff2" as="font" type="font/woff2" crossorigin>
+<?php endif ?>
 <?php $this->head(); ?></head>
 <body id="top"><?php $this->beginBody(); ?>
 <header class="site-header">
