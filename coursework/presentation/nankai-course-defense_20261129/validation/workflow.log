@@ -421,3 +421,17 @@ stdout:
 === 2026-11-29T11:43:14.074Z END run=a52f707cf77a elapsed_ms=415 output_lines=3 retained=1 omitted=2 ===
 
 Final carrier review: two native tables, source paths corrected to common/models, all ten rendered pages visually inspected. Fixed table line breaks and delivery-result frame sizing. Delivered editable PPTX with ten Chinese notes pages; no video or app-code edits.
+
+=== 2026-11-29T12:11:17.479Z PYTHON run=1a6c79c5c721 ===
+cwd: /Users/wangyumeng/FileSyS/01-WorkPwd/互联网数据库开发/webdata
+argv: ["/Users/wangyumeng/.codex/skill-envs/ppt-master/bin/python", "/Users/wangyumeng/.codex/skills/ppt-master/scripts/svg_editor/server.py", "coursework/presentation/nankai-course-defense_20261129", "--shutdown"]
+stderr:
+  [20:11:18] [INFO] svg_editor: live preview server stopped (pid=93621)
+=== 2026-11-29T12:11:18.058Z END run=1a6c79c5c721 elapsed_ms=579 output_lines=1 retained=1 omitted=0 ===
+
+=== 2026-11-29T12:32:02.480Z PYTHON run=dbee82b879c8 ===
+cwd: /Users/wangyumeng/FileSyS/01-WorkPwd/互联网数据库开发/webdata
+argv: ["/Users/wangyumeng/.codex/skill-envs/ppt-master/bin/python", "/Users/wangyumeng/.codex/skills/ppt-master/scripts/analyze_images.py", "coursework/presentation/nankai-course-defense_20261129/images"]
+stdout:
+  [REPORT] Image analysis CSV: /Users/wangyumeng/FileSyS/01-WorkPwd/互联网数据库开发/webdata/coursework/presentation/nankai-course-defense_20261129/analysis/image_analysis.csv
+=== 2026-11-29T12:32:02.622Z END run=dbee82b879c8 elapsed_ms=142 output_lines=37 retained=1 omitted=36 ===

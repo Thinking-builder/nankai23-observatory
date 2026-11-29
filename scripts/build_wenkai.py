@@ -79,8 +79,6 @@ def build():
     (OUT / 'fonts.css').write_text('\n'.join(css) + '\n')
     (OUT / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     (ROOT / 'frontend/web/assets/fonts/README.txt').write_text('Observatory Hand is a renamed WOFF2 derivative of LXGW WenKai Regular (400) and Medium (500). Official source, pinned revision and original font SHA-256 hashes are recorded in wenkai/manifest.json. License: wenkai/OFL.txt. Rebuild: python scripts/build_wenkai.py with fonttools[woff]. Current page characters load in primary packages; the homepage title has its own Medium package. Remaining upstream characters are covered by disjoint, lazy-loaded unicode-range packages, including future notes. Files are served locally with font-display: swap. Existing Barlow and Sofia licenses remain alongside their original assets.\n')
-    shutil.copytree(OUT, ROOT / 'public/assets/fonts/wenkai', dirs_exist_ok=True)
-    shutil.copy2(ROOT / 'frontend/web/assets/fonts/README.txt', ROOT / 'public/assets/fonts/README.txt')
 
 
 if __name__ == '__main__':

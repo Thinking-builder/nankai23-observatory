@@ -15,7 +15,7 @@ php yii migrate --interactive=0
 sh scripts/serve.sh
 ```
 
-自定义 PHP 路径可设置 PHP_BIN。当前机器可使用 `PHP_BIN="$PWD/runtime/php-conda/bin/php" sh scripts/serve.sh`。Windows 可运行 `powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1` 完成依赖、初始化、建库、管理员创建和启动，重复运行使用 scripts/serve.ps1。
+启动脚本优先使用 PHP_BIN，其次使用系统 PHP；本机没有系统 PHP 时，会自动使用 runtime/php-conda/bin/php，直接执行 `sh scripts/serve.sh` 即可。Windows 可运行 `powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1` 完成依赖、初始化、建库、管理员创建和启动，重复运行使用 scripts/serve.ps1。
 
 主站为 http://127.0.0.1:8080/，后台为 http://127.0.0.1:8083/admin，原 /admin 路径自动跳转。项目交互示例（非个人作业一）为 /lab 和 /lab?variant=queue，作业下载为 /downloads。
 
@@ -34,7 +34,7 @@ sh scripts/serve.sh
 | coursework/personal/ | 按姓名保存实验、证据、Markdown 源稿及 PDF |
 | coursework/team/ | 五份团队文档源稿与任务看板 |
 | local/ | 本机数据库与环境配置，排除于版本控制 |
-| runtime/ | 构建环境、迁移前数据库备份和临时验收产物 |
+| runtime/ | 本机 PHP、报告构建环境、两个 WordPress 站点；维护检查记录位于 maintenance/ |
 
 Yii 数据库组件启用外键与超时等待。新环境的 `yii migrate` 建立 13 张业务表及演示记录，已有库会先核对结构，再记入迁移历史，业务记录保持原值。迁移历史使用额外的 migration 表。数据库路径可通过 OBS_DATABASE 覆盖，默认配置位于 common/config/main-local.php。
 
@@ -52,7 +52,9 @@ python scripts/package.py
 
 界面更新后，先运行 `python scripts/refresh_evidence.py` 重新采集团队/原型/WordPress截图；另运行 `python scripts/capture_assignment_one.py` 采集两人的外部网页与Google Chrome扩展证据，再打包。截图后台流程使用独立数据库副本；本机 WordPress 8081/8082 需先运行。正式提交的源码无需包含 runtime 中的账号或构建缓存。
 
-各项报告 PDF 位于 coursework/personal/姓名/01–03/报告.pdf。个人 ZIP 在 data/personal，每人合集在 runtime/个人作业。团队六份 PDF（含课程允许的项目展示 PDF）与录屏在 data/team。打包会按 data/identity.json 生成学号及姓名文件名，并同步更新站点下载清单。
+各项报告 PDF 位于 coursework/personal/姓名/01–03/报告.pdf，个人 ZIP 在 data/personal。团队六份 PDF、答辩 PPTX 与录屏在 data/team。PPT 制作源文件、图片及讲解备注在 coursework/presentation。打包时会重新生成 runtime/个人作业 中的临时合集，并按 data/identity.json 同步更新站点下载清单。
+
+当前网站入口为 frontend/web 与 backend/web。已移除迁移前的 public 重复入口及素材副本；字体重建只写入 frontend/web/assets/fonts。旧版 PPT 和录屏生成器已删除，当前讲解视频生成脚本为 scripts/record_current.py。正式源码、截图证据、Axure 工程、浏览器插件、WordPress 主题及交付文件均保留；可重建的缓存、草稿和安装包无需纳入提交。
 
 讲义中的表前缀、关系、状态和日期设计在 data/install.sql 中保留。Yii2 MVC、前后台布局、资产管理、CSRF、身份认证、日志和 Migration 已接入。成员已确认：王雨萌负责前台 Portal / SiteController / site 视图；欧阳子恒负责后台 Admin / AdminController / admin 视图。数据库与报告共同完成，工作量各50%。课程要求逐项核对见 coursework/课程要求核对.md。
 

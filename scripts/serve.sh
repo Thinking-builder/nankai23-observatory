@@ -2,7 +2,20 @@
 # Run the Yii frontend and backend together from the project root.
 set -eu
 cd "$(dirname "$0")/.."
-php_bin="${PHP_BIN:-php}"
+if [ -n "${PHP_BIN:-}" ]; then
+    php_bin="$PHP_BIN"
+elif command -v php >/dev/null 2>&1; then
+    php_bin="php"
+elif [ -x "$PWD/runtime/php-conda/bin/php" ]; then
+    php_bin="$PWD/runtime/php-conda/bin/php"
+else
+    printf '%s\n' 'PHP 8.2+ is required. Install PHP or set PHP_BIN to its executable.' >&2
+    exit 1
+fi
+if ! command -v "$php_bin" >/dev/null 2>&1; then
+    printf 'PHP executable not found: %s\n' "$php_bin" >&2
+    exit 1
+fi
 frontend_port="${OBS_FRONTEND_PORT:-8080}"
 backend_port="${OBS_BACKEND_PORT:-8083}"
 export OBS_BACKEND_URL="http://127.0.0.1:$backend_port/admin"

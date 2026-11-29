@@ -1,19 +1,14 @@
-# nankai-course-defense
+# 天文观测档案课程答辩 PPT
 
-- Canvas is determined during authoring and recorded in spec_lock.md (Default) or the first SVG (Quick).
-- Created: 20261129
+正式可编辑课件位于 `../../../data/team/南开23级老兵_项目展示(2311819_2313212).pptx`，共10页，包含中文讲解备注。本目录保留制作源文件，避免将多次导出的草稿当作提交版本。
 
-## Directories
+- `design_spec.md`、`spec_lock.md`：页面内容、配色、字体与制作约定。
+- `svg_output/`：可编辑页面源文件；`images/`：页面实际使用的13张图片。
+- `notes/`：逐页讲解备注及完整讲稿。
+- `build/`：本次制作的准备与绘制代码。
+- `sources/`：规范化课程材料、项目报告与实现摘录。
+- `analysis/`：设计选择和已使用图片清单。
+- `validation/`：保留最终导出及内容检查记录。
+- `exports/南开23级老兵_课程答辩预览.pdf`：便于查看的预览版。
 
-- `svg_output/`: raw SVG output
-- `svg_final/`: self-contained SVG visual preview; may be inserted manually as an SVG image, but PowerPoint Convert to Shape is unsupported
-- `images/`: runtime image pool; converter assets keep their original short filenames when possible
-- `icons/`: project icon set — selected library icons copied in (via icon_sync.py) plus any custom icons you add; embedded from here at export
-- `notes/`: speaker notes
-- `templates/`: project templates
-- `live_preview/`: browser preview runtime files and history (lock.json, server.log, edits.jsonl, annotations.jsonl)
-- `sources/`: source materials and normalized markdown
-- `analysis/`: machine-extracted intermediate analysis (PPTX intake, image_analysis.csv) — the pipeline's canonical must-read source/asset facts
-- `validation/`: cold workflow audit log, SVG quality reports, and PPTX postflight audit reports
-- `exports/`: final native DrawingML pptx deliverables only (timestamped); `_native_charts_tables.pptx` name with `--native-charts-and-tables`, `_narrated.pptx` name when narration audio is embedded
-- `backup/<timestamp>/`: svg_output/ archive (always written in default-flow mode; safe to delete old timestamps)
+原始课程要求保留在项目根目录的两个教学文件中。本目录已删除它们的重复PDF/PPTX及导入素材副本、旧导出课件、预览截图、进程文件和自动备份。需要重新制作时，使用已安装的 ppt-master 技能，按当前设计文件处理 `svg_output/`；自包含 SVG 预览和临时目录可重新生成。
