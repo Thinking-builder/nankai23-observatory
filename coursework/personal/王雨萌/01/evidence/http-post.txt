@@ -1,0 +1,79 @@
+POST https://httpbin.org/post
+:authority: httpbin.org
+:method: POST
+:path: /post
+:scheme: https
+accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+accept-encoding: gzip, deflate, br, zstd
+accept-language: zh-CN,zh;q=0.9
+cache-control: max-age=0
+content-length: 180
+content-type: application/x-www-form-urlencoded
+origin: https://httpbin.org
+priority: u=0, i
+referer: https://httpbin.org/forms/post
+sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "macOS"
+sec-fetch-dest: document
+sec-fetch-mode: navigate
+sec-fetch-site: same-origin
+sec-fetch-user: ?1
+upgrade-insecure-requests: 1
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+
+custname=Demo+Student&custtel=00000000000&custemail=demo%40example.com&size=small&topping=cheese&topping=onion&delivery=18%3A30&comments=Public+HTTP+form+exercise%3B+no+real+order.
+
+HTTP 200 
+access-control-allow-credentials: true
+access-control-allow-origin: https://httpbin.org
+access-control-expose-headers: Retry-After, RateLimit, RateLimit-Policy, WWW-Authenticate
+content-length: 1440
+content-type: application/json
+date: Sun, 29 Nov 2026 05:21:48 GMT
+x-content-type-options: nosniff
+
+{
+  "args": {},
+  "headers": {
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "Accept-Encoding": "gzip, deflate, br, zstd",
+    "Accept-Language": "zh-CN,zh;q=0.9",
+    "Cache-Control": "max-age=0",
+    "Content-Length": "180",
+    "Content-Type": "application/x-www-form-urlencoded",
+    "Host": "httpbin.org",
+    "Origin": "https://httpbin.org",
+    "Priority": "u=0, i",
+    "Referer": "https://httpbin.org/forms/post",
+    "Sec-Ch-Ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+    "Sec-Ch-Ua-Mobile": "?0",
+    "Sec-Ch-Ua-Platform": "\"macOS\"",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "same-origin",
+    "Sec-Fetch-User": "?1",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "method": "POST",
+  "origin": "[REDACTED client IP]",
+  "url": "https://httpbin.org/post",
+  "data": "",
+  "files": {},
+  "form": {
+    "comments": "Public HTTP form exercise; no real order.",
+    "custemail": "demo@example.com",
+    "custname": "Demo Student",
+    "custtel": "00000000000",
+    "delivery": "18:30",
+    "size": "small",
+    "topping": [
+      "cheese",
+      "onion"
+    ]
+  },
+  "json": null
+}
+
+[脱敏说明] Cookies/authentication headers and echoed client IP removed; HTTP fields otherwise captured from Chrome.

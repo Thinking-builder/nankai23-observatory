@@ -12,42 +12,50 @@ import markdown
 from playwright.sync_api import sync_playwright
 
 from capture import EDGE, EVIDENCE, ROOT
-from presentation import build_presentation
 
 COURSE = ROOT / "coursework"
 DATA = ROOT / "data"
-TEAM = ["需求文档", "设计文档", "实现文档", "用户手册", "部署文档"]
+TEAM = ["需求文档", "设计文档", "实现文档", "用户手册", "部署文档", "项目展示"]
 PERSONAL = ["Web 前端初探", "Web 前端设计", "开源建站工具初试"]
 REPORT_CSS = """
-@page{size:A4;margin:17mm 18mm 16mm}
+@page{size:A4;margin:19mm 18mm 17mm}
 *{box-sizing:border-box}
-body{margin:0;color:#242629;font:10.5pt/1.65 'Songti SC','SimSun',serif}
-header{text-align:center;padding:8px 0 16px;margin-bottom:18px}
-
-h1{font-size:29pt;font-weight:600;line-height:1.3;margin:9px 0 16px}
-.ident{font:10pt/1.65 'Songti SC',serif;white-space:pre-wrap}
-h2{font:600 15pt/1.4 'Songti SC',serif;margin:18px 0 9px;break-after:avoid}
-h3{font-size:12pt;margin:12px 0 7px;break-after:avoid}
-p{margin:7px 0 11px}a{color:#5e4938}
-ul,ol{padding-left:22px}li{margin-bottom:5px}
-table{break-inside:avoid;width:100%;border-collapse:collapse;font:9pt/1.5 'PingFang SC',sans-serif;margin:12px 0}
-th,td{border-bottom:1px solid #c3beb6;text-align:left;padding:7px 6px;overflow-wrap:anywhere}
-th{border-top:1px solid #292929;background:#f3f0eb}
-tr{break-inside:avoid}thead{display:table-header-group}
-img{display:block;max-width:100%;max-height:66mm;margin:10px auto;object-fit:contain}
-p:has(img),pre{break-inside:avoid}
-code{font:8.8pt/1.5 Menlo,monospace;overflow-wrap:anywhere}
-pre{background:#f3f1ed;padding:10px;white-space:pre-wrap}
+body{margin:0;color:#242629;font:11pt/1.8 'Songti SC','SimSun',serif}
+header{text-align:center;padding:4px 0 12px;margin-bottom:14px;border-bottom:1px solid #c3beb6}
+h1{font-size:25pt;font-weight:600;line-height:1.3;margin:7px 0 12px}
+.ident{font-size:10pt;line-height:1.7;white-space:pre-wrap;margin:0}
+h2{font-size:14pt;line-height:1.4;margin:16px 0 8px;break-after:avoid;color:#5e4938}
+h3{font-size:11pt;margin:10px 0 5px;break-after:avoid}
+p{margin:6px 0 10px;text-align:justify;orphans:3;widows:3}
+a{color:#5e4938;overflow-wrap:anywhere}ul,ol{padding-left:22px}li{margin-bottom:5px}
+table{width:100%;border-collapse:collapse;font:9pt/1.4 'Songti SC',serif;margin:8px 0}
+th,td{border-bottom:1px solid #c3beb6;text-align:left;padding:5px 6px;overflow-wrap:anywhere}
+th{border-top:1px solid #6d6254;background:#f3f0eb}tr{break-inside:avoid}thead{display:table-header-group}
+figure{margin:12px 0 14px;break-inside:avoid}
+img{display:block;width:auto;max-width:100%;max-height:84mm;margin:0 auto;object-fit:contain}
+figcaption{font:9pt/1.5 'Songti SC',serif;color:#6d6254;text-align:left;margin-top:5px}
+.figure-pair{display:flex;align-items:flex-start;gap:12px;break-inside:avoid;margin:12px 0}
+.figure-pair figure{width:calc(50% - 6px);margin:0}.figure-pair img{max-height:66mm}
+pre{background:#f3f1ed;border-left:2px solid #9b8068;padding:8px 10px;white-space:pre-wrap;break-inside:avoid;margin:9px 0}
+code{font:8pt/1.45 Menlo,monospace;overflow-wrap:anywhere}
 .page-break{break-before:page}
-body.personal{font-size:10pt;line-height:1.45}
-body.personal img{max-height:47mm}
-body.personal h1{font-size:24pt}
-body.team h1{font-size:28pt}
-.flow{display:flex;align-items:center;gap:7px;margin:14px 0;break-inside:avoid}.flow span{flex:1;border:1px solid #aaa;padding:9px;text-align:center;font-size:9pt}.flow b{font-weight:400}
-.dictionary table{font-size:8pt;line-height:1.4}
-.dictionary td,.dictionary th{padding:4px}.dictionary th:first-child{width:24%}
-
+.flow{display:flex;align-items:center;gap:6px;margin:12px 0;break-inside:avoid}
+.flow span{flex:1;border:1px solid #aaa;padding:7px 4px;text-align:center;font-size:9pt}
+.flow b{font-weight:400}
+.module-map{display:grid;grid-template-columns:1fr 1fr;gap:8px;break-inside:avoid;margin:10px 0}
+.module-map>div{border:1px solid #b4a393;padding:7px;text-align:center;background:#f8f6f2}
+.module-map p{font-size:9pt;text-align:center;margin:4px 0}.module-shared{grid-column:1/-1}
+.relation-map{border-block:1px solid #c3beb6;margin:10px 0;padding:6px 8px;background:#f8f6f2}
+.relation-map p{font-size:9.5pt;margin:4px 0}
+.dictionary h2{margin-top:0}.dictionary h3{font-size:9.5pt;margin:5px 0 2px}
+.dictionary p{font-size:9pt;margin:4px 0 8px}
+.dictionary table{font-size:8pt;line-height:1.1;margin:2px 0 4px}
+.dictionary th,.dictionary td{padding:1px 4px}
+.dictionary th:nth-child(1){width:25%}.dictionary th:nth-child(2){width:12%}
+.dictionary th:nth-child(3){width:25%}.dictionary th:nth-child(4){width:38%}
+.dictionary-block{break-inside:avoid}
 """
+
 
 TABLES = {
     "obs_team_profile": ("团队对外资料", "资料编号,展示标题,副标题,简介,修改时间"),
@@ -67,35 +75,49 @@ TABLES = {
 
 
 def dictionary():
-    lines = ["<div class='page-break'></div><div class='dictionary' markdown='1'>", "## 数据字典", "",
-             "字段清单中的类型与约束以 data/install.sql 为准。id 为主键，带 _id 的字段按关系引用；状态字段采用 CHECK 约束。完整字段与业务含义如下。", "",
-             "| 表（统一省略 obs_ 前缀） | 字段与含义 |",
-             "| --- | --- |"]
+    """Two compact appendix pages with actual fields, constraints and meanings."""
+    parts = []
     with sqlite3.connect(":memory:") as db:
         db.executescript((DATA / "install.sql").read_text(encoding="utf-8"))
-        for name, (label, descriptions) in TABLES.items():
-            columns = db.execute(f"PRAGMA table_info({name})").fetchall()
-            fields = "；".join(f"{c[1]}（{c[2]}，{desc}）" for c, desc in zip(columns, descriptions.split(","), strict=True))
-            lines.append(f"| {name.removeprefix('obs_')}<br>{label} | {fields} |")
-    return "\n".join(lines) + "\n</div>"
+        items = list(TABLES.items())
+        for page, group in enumerate([items[:7], items[7:]], 1):
+            page_html = ['<div class="page-break"></div><div class="dictionary">', f'<h2>数据字典（{page}/2）</h2>',
+                         '<p>表名统一加 obs_ 前缀。PK为主键，FK为外键，NN为非空，UQ为唯一。整数主键可由SQLite生成；空值规则和默认值依实际安装SQL列示。</p>']
+            for name, (label, descriptions) in group:
+                columns = db.execute(f"PRAGMA table_info({name})").fetchall()
+                fks = {r[3]: r[2] + "." + r[4] for r in db.execute(f"PRAGMA foreign_key_list({name})")}
+                unique = set()
+                for idx in db.execute(f"PRAGMA index_list({name})").fetchall():
+                    cols = db.execute(f'PRAGMA index_info("{idx[1]}")').fetchall()
+                    if idx[2] and len(cols) == 1: unique.add(cols[0][2])
+                checks = {('obs_team_profile','id'):'=1', ('obs_team_members','status'):'active/hidden', ('obs_sky_targets','distance_ly'):'≥0', ('obs_sky_observations','duration_min'):'>0', ('obs_portal_posts','status'):'draft/published', ('obs_portal_messages','status'):'pending/approved/hidden'}
+                page_html += [f'<div class="dictionary-block"><h3>{name}　{label}</h3>', '<table><thead><tr><th>字段</th><th>类型</th><th>约束</th><th>含义与默认</th></tr></thead><tbody>']
+                for c, meaning in zip(columns, descriptions.split(","), strict=True):
+                    rules=[]
+                    if c[5]:rules.append('PK')
+                    if c[3]:rules.append('NN')
+                    if c[1] in unique:rules.append('UQ')
+                    if (name,c[1]) in checks:rules.append(checks[(name,c[1])])
+                    detail=meaning
+                    if c[1] in fks:detail+='；FK→'+fks[c[1]].removeprefix('obs_')
+                    if c[4] is not None:detail+='；默认 '+c[4]
+                    page_html.append('<tr>'+''.join('<td>'+escape(str(v))+'</td>' for v in [c[1],c[2],' / '.join(rules) or '可空',detail])+'</tr>')
+                page_html.append('</tbody></table></div>')
+            page_html.append('</div>');parts.append(''.join(page_html))
+    return ''.join(parts)
 
 
 def identity_lines(identity, single=False):
     if single:
-        return "姓名 " + identity["name"] + "\n学号 " + (identity["student_id"] or "待填写")
-    member_lines = []
-    for member in identity["members"]:
-        details = " ".join(member[key] for key in ("name", "student_id", "role", "contribution") if member[key])
-        member_lines.append("组员 " + details)
-    return "队名 " + identity["team"] + "\n" + "\n".join(member_lines)
+        return "南开23级老兵\n" + identity["name"] + "　学号 " + identity["student_id"] + "　" + identity["role"]
+    return "南开23级老兵\n组长 王雨萌（2311819）　组员 欧阳子恒（2313212）"
 
 
 def render_pdf(browser, source, title, label, target, appendix="", *, personal=False):
     md = source.read_text(encoding="utf-8") + appendix
     first_heading = next((line[2:] for line in md.splitlines() if line.startswith("# ")), title)
-    display_title = first_heading.split("：", 1)[-1] if not personal else title
-    if not personal:
-        md = "\n".join(line for line in md.splitlines() if not line.startswith("# ") and not line.startswith("**南开") and not line.startswith("**组员"))
+    display_title = first_heading
+    md = "\n".join(line for line in md.splitlines() if not line.startswith("# ") and not line.startswith("**南开") and not line.startswith("**组员"))
     markup = markdown.markdown(md, extensions=["tables", "fenced_code", "md_in_html"])
     content = (
         '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
@@ -108,14 +130,15 @@ def render_pdf(browser, source, title, label, target, appendix="", *, personal=F
         doc.write_text(content, encoding="utf-8")
         page = browser.new_page()
         page.goto(doc.as_uri())
+        page.evaluate("document.fonts.ready")
         broken = page.evaluate("Array.from(document.images).filter(i => !i.complete || !i.naturalWidth).map(i => i.src)")
         if broken:
             raise RuntimeError(f"Report images missing: {broken}")
         page.pdf(
             path=target, prefer_css_page_size=True, print_background=True,
             display_header_footer=True,
-            header_template=f'<div style="width:100%;margin:0 18mm;border-bottom:0.5px solid #c3beb6;padding-bottom:4px;font:11px serif;color:#6d6254">互联网数据库开发 · {escape(title)}</div>',
-            footer_template='<div style="width:100%;text-align:center;font:9px serif;color:#6d6254"><span class="pageNumber"></span></div>',
+            header_template=f'<div style="width:100%;margin:0 18mm;border-bottom:0.5px solid #c3beb6;padding-bottom:5px;font:13.5px serif;color:#6d6254">互联网数据库开发 · {escape(title)}</div>',
+            footer_template='<div style="width:100%;text-align:center;font:11px serif;color:#6d6254"><span class="pageNumber"></span></div>',
         )
         page.close()
 
@@ -133,20 +156,20 @@ def directory_files(folder, prefix):
 def personal_inputs(number, folder, evidence_dir, extension):
     if number == 1:
         write_zip(extension, directory_files(folder / "extension", ""))
-        evidence = [(img, "证据/" + img.name) for img in sorted(evidence_dir.glob("lab-*"))]
-        evidence += [(img, "证据/" + img.name) for img in sorted(evidence_dir.glob("extension-*.png"))]
-        lab = "lab.js" if folder.parent.name == "欧阳子恒" else "lab-queue.js"
-        return [(extension, "插件/extension.zip"), (ROOT / "frontend/web/assets/js" / lab, "实验/" + lab), *evidence]
+        return [(extension, "插件/extension.zip"), (folder / "README.md", "使用说明.md"),
+                *directory_files(folder / "experiment", "实验/"),
+                *directory_files(folder / "evidence", "证据/")]
     if number == 2:
-        prototype = directory_files(folder / "prototype", "原型/")
-        if folder.parent.name == "王雨萌":
-            return prototype + [(img, "证据/" + img.name) for img in sorted(evidence_dir.glob("prototype*.png"))]
         return [
-            *prototype,
-            (ROOT / "frontend/web/assets/css/site.css", "前后台布局/site.css"),
-            (ROOT / "backend/web/assets/css/admin.css", "前后台布局/admin.css"),
-            (EVIDENCE / "site-home.png", "前后台布局/前台.png"),
-            (EVIDENCE / "admin-profile.png", "前后台布局/后台.png"),
+            (folder / "README.md", "README.md"),
+            (folder / "报告.md", "报告.md"),
+            (folder / "Axure设计说明.md", "Axure设计说明.md"),
+            (folder / "模板选型.md", "模板选型.md"),
+            (folder / "模板来源.json", "模板来源.json"),
+            *directory_files(folder / "axure", "axure/"),
+            *directory_files(folder / "axure-html", "axure-html/"),
+            *directory_files(folder / "evidence", "evidence/"),
+            *directory_files(folder / "templates", "templates/"),
         ]
     inputs = [
         *directory_files(folder / "theme", "WordPress实验/theme/"),
@@ -166,7 +189,7 @@ def checked_part(value):
     return value
 
 
-def build_personal(browser, members, downloads):
+def build_personal(browser, members, downloads, assignment=None):
     bundles = ROOT / "runtime/个人作业"
     bundles.mkdir(exist_ok=True)
     for index, member in enumerate(members, 1):
@@ -180,6 +203,11 @@ def build_personal(browser, members, downloads):
         for number, title in enumerate(PERSONAL, 1):
             folder = root / f"{number:02}"
             name = f"作业{number}{suffix}.zip"
+            archive = DATA / "personal" / name
+            if assignment is not None and number != assignment:
+                if not archive.is_file():raise FileNotFoundError(archive)
+                assignments.append((archive, name))
+                continue
             report = folder / "报告.pdf"
             extension = ROOT / "runtime" / f"extension-{index}.zip"
             render_pdf(browser, folder / "报告.md", f"作业{number} · {title}", identity_lines(member, single=True), report, personal=True)
@@ -193,7 +221,9 @@ def build_personal(browser, members, downloads):
             write_zip(bundles / f"{owner}.zip", assignments)
 
 
-def build(personal_only=False):
+def build(personal_only=False, assignment=None, team_docs=None):
+    if assignment is not None and not personal_only:
+        raise ValueError("--assignment requires --personal-only")
     (ROOT / "runtime").mkdir(exist_ok=True)
     for group in ("team", "personal"):
         (DATA / group).mkdir(exist_ok=True)
@@ -205,39 +235,21 @@ def build(personal_only=False):
     prefix = f"{team}_" if team else ""
     manifest = DATA / "downloads.json"
     previous = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
-    downloads = {key: item for key, item in previous.items() if item["group"] == "team"} if personal_only else {}
+    downloads = dict(previous) if personal_only or team_docs else {}
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=str(EDGE) if EDGE.exists() else None, args=["--allow-file-access-from-files"])
         if not personal_only:
             git_log = subprocess.check_output(["git", "log", "-10", "--pretty=format:%h %ad %s", "--date=short"], cwd=ROOT, encoding="utf-8")
             for index, title in enumerate(TEAM, 1):
+                if team_docs and title not in team_docs:continue
                 extras = "\n\n" + dictionary() if title == "设计文档" else ""
                 name = f"{prefix}{title}{suffix}.pdf"
                 render_pdf(browser, COURSE / f"team/{title}.md", title, identity_lines(identity), DATA / "team" / name, extras)
                 downloads[f"team-{index}"] = {"file": name, "title": title, "group": "team"}
-        build_personal(browser, members, downloads)
+        if not team_docs:
+            build_personal(browser, members, downloads, assignment=assignment)
         browser.close()
     if not personal_only:
-        name = f"{prefix}项目展示{suffix}.pptx"
-        from pptx import Presentation
-        old_deck = DATA / "team" / previous["team-6"]["file"]
-        deck = Presentation(old_deck)
-        for shape in deck.slides[0].shapes:
-            if shape.has_text_frame and shape.text.startswith("队名 "):
-                shape.text = "队名 " + identity["team"] + "\n组员 " + "、".join(m["name"] for m in members)
-        for slide in deck.slides:
-            for shape in slide.shapes:
-                if shape.has_text_frame:
-                    if "架构 / PHP MVC" in shape.text:
-                        shape.text = shape.text.replace("架构 / PHP MVC", "架构 / Yii2 Advanced")
-                    if shape.text.startswith("组长 "):
-                        shape.text = "组长 " + "、".join(m["name"] for m in members if m["role"] == "组长")
-                    if shape.text == "王雨萌" or shape.text.startswith("王雨萌 / "):
-                        shape.text = "王雨萌 / 2311819 / 组长"
-                    if shape.text == "欧阳子恒" or shape.text.startswith("欧阳子恒 / "):
-                        shape.text = "欧阳子恒 / 2313212 / 组员"
-        deck.save(DATA / "team" / name)
-        downloads["team-6"] = {"file": name, "title": "项目展示", "group": "team"}
         recording = ROOT / "runtime" / "demo.mp4"
         if not recording.is_file() and "team-7" in previous:
             recording = DATA / "team" / checked_part(previous["team-7"]["file"])
@@ -260,4 +272,8 @@ def build(personal_only=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--personal-only", action="store_true")
-    build(parser.parse_args().personal_only)
+    parser.add_argument("--assignment", type=int, choices=[1,2,3], help="With --personal-only, rebuild only this assignment; preserve others")
+    parser.add_argument("--team-docs", nargs="+", choices=TEAM, help="Rebuild named team PDFs and recording only")
+    args=parser.parse_args()
+    if args.personal_only and args.team_docs:parser.error("Choose either --personal-only or --team-docs")
+    build(args.personal_only, assignment=args.assignment, team_docs=args.team_docs)

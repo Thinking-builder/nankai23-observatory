@@ -1,14 +1,1 @@
-<!doctype html>
-<html lang="zh-CN">
-<head><meta charset="utf-8"><title>网页摘录夹</title><link rel="stylesheet" href="popup.css"></head>
-<body>
-<h1>网页摘录夹</h1>
-<button id="save" type="button" disabled>收藏当前页</button>
-<p id="status" role="status"></p>
-<label for="notes">Markdown 摘录</label>
-<textarea id="notes" readonly rows="7" placeholder="暂无摘录"></textarea>
-<button id="select" type="button" disabled>全选摘录</button>
-<button id="clear" type="button" disabled>清空</button>
-<script src="popup.js"></script>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>表单草稿助手</title><link rel="stylesheet" href="popup.css"></head><body><h1>表单草稿助手</h1><p class="muted">王雨萌 · Chrome扩展<br>仅用于 httpbin 的公开测试表单</p><p id="status" role="status">正在检查当前网页…</p><div class="actions"><button id="save" class="primary" disabled>保存草稿</button><button id="restore" disabled>恢复草稿</button><button id="clear" disabled>清除草稿</button></div><button id="experiment" disabled>启动 jQuery 摘要实验</button><pre id="preview">尚未保存草稿</pre><small>草稿仅保存在本机。恢复不会提交表单。<br><a href="https://httpbin.org/forms/post" target="_blank" rel="noopener">打开实验网页</a></small><script src="popup.js"></script></body></html>

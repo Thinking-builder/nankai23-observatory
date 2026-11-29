@@ -1,0 +1,1273 @@
+{
+  "language": "rp/1",
+  "target": 11,
+  "name": "自习室座位预约",
+  "theme": "enterprise-light",
+  "domain": "web",
+  "variables": {
+    "seat": {
+      "type": "text",
+      "value": ""
+    },
+    "booked": {
+      "type": "boolean",
+      "value": false
+    }
+  },
+  "pages": [
+    {
+      "id": "desktop",
+      "name": "桌面座位预约",
+      "canvas": {
+        "w": 1280,
+        "h": 900
+      },
+      "root": {
+        "type": "box",
+        "id": "root",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 900,
+        "layout": "stack",
+        "fill": "#F2F6F8",
+        "children": [
+          {
+            "type": "box",
+            "id": "header",
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 100,
+            "layout": "stack",
+            "fill": "#173B50",
+            "children": []
+          },
+          {
+            "type": "label",
+            "id": "brand",
+            "text": "静阅 · 自习室预约",
+            "x": 56,
+            "y": 32,
+            "w": 700,
+            "h": 38,
+            "fontSize": 26,
+            "color": "#FFFFFF"
+          },
+          {
+            "type": "label",
+            "id": "title",
+            "text": "为专注，留一个位置。",
+            "x": 56,
+            "y": 140,
+            "w": 900,
+            "h": 60,
+            "fontSize": 36,
+            "color": "#173B50",
+            "fontWeight": "bold"
+          },
+          {
+            "type": "label",
+            "id": "sub",
+            "text": "选择日期与时段，再从平面图中选择可用座位。",
+            "x": 56,
+            "y": 216,
+            "w": 950,
+            "h": 34,
+            "fontSize": 18,
+            "color": "#173B50"
+          },
+          {
+            "type": "label",
+            "id": "dateLabel",
+            "text": "日期",
+            "x": 56,
+            "y": 282,
+            "w": 210,
+            "h": 26,
+            "fontSize": 16,
+            "color": "#173B50"
+          },
+          {
+            "type": "combobox",
+            "id": "dateField",
+            "x": 56,
+            "y": 318,
+            "w": 264,
+            "h": 44,
+            "options": [
+              "12月5日",
+              "12月6日"
+            ],
+            "selectedIndex": 0,
+            "fontSize": 16,
+            "on": {
+              "change": [
+                {
+                  "type": "set-variable",
+                  "variable": "seat",
+                  "value": ""
+                },
+                {
+                  "type": "set-variable",
+                  "variable": "booked",
+                  "value": false
+                },
+                {
+                  "type": "set-panel-state",
+                  "target": {
+                    "ref": "feedback"
+                  },
+                  "state": "idle"
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatA1"
+                  },
+                  "selected": false
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatA2"
+                  },
+                  "selected": false
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatB1"
+                  },
+                  "selected": false
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatB2"
+                  },
+                  "selected": false
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatC1"
+                  },
+                  "selected": false
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatC2"
+                  },
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "type": "label",
+            "id": "timeLabel",
+            "text": "时段",
+            "x": 352,
+            "y": 282,
+            "w": 250,
+            "h": 26,
+            "fontSize": 16,
+            "color": "#173B50"
+          },
+          {
+            "type": "combobox",
+            "id": "timeField",
+            "x": 352,
+            "y": 318,
+            "w": 264,
+            "h": 44,
+            "options": [
+              "09:00-11:00",
+              "14:00-16:00"
+            ],
+            "selectedIndex": 0,
+            "fontSize": 16,
+            "on": {
+              "change": [
+                {
+                  "type": "set-variable",
+                  "variable": "seat",
+                  "value": ""
+                },
+                {
+                  "type": "set-variable",
+                  "variable": "booked",
+                  "value": false
+                },
+                {
+                  "type": "set-panel-state",
+                  "target": {
+                    "ref": "feedback"
+                  },
+                  "state": "idle"
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatA1"
+                  },
+                  "selected": false
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatA2"
+                  },
+                  "selected": false
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatB1"
+                  },
+                  "selected": false
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatB2"
+                  },
+                  "selected": false
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatC1"
+                  },
+                  "selected": false
+                },
+                {
+                  "type": "set-selected",
+                  "target": {
+                    "ref": "seatC2"
+                  },
+                  "selected": false
+                }
+              ]
+            }
+          },
+          {
+            "type": "box",
+            "id": "map",
+            "x": 56,
+            "y": 399,
+            "w": 712,
+            "h": 377,
+            "layout": "stack",
+            "fill": "#FFFFFF",
+            "children": [],
+            "radius": 10
+          },
+          {
+            "type": "label",
+            "id": "maptitle",
+            "text": "二层 · 安静区",
+            "x": 88,
+            "y": 425,
+            "w": 400,
+            "h": 30,
+            "fontSize": 20,
+            "color": "#173B50"
+          },
+          {
+            "type": "label",
+            "id": "window",
+            "text": "窗边 / WINDOW",
+            "x": 88,
+            "y": 474,
+            "w": 620,
+            "h": 28,
+            "fontSize": 14,
+            "color": "#173B50"
+          },
+          {
+            "type": "box",
+            "id": "desk1",
+            "x": 158,
+            "y": 528,
+            "w": 154,
+            "h": 6,
+            "layout": "stack",
+            "fill": "#B8CDD4",
+            "children": []
+          },
+          {
+            "type": "box",
+            "id": "desk2",
+            "x": 422,
+            "y": 528,
+            "w": 154,
+            "h": 6,
+            "layout": "stack",
+            "fill": "#B8CDD4",
+            "children": []
+          },
+          {
+            "type": "box",
+            "id": "desk3",
+            "x": 158,
+            "y": 632,
+            "w": 154,
+            "h": 6,
+            "layout": "stack",
+            "fill": "#B8CDD4",
+            "children": []
+          },
+          {
+            "type": "box",
+            "id": "desk4",
+            "x": 422,
+            "y": 632,
+            "w": 154,
+            "h": 6,
+            "layout": "stack",
+            "fill": "#B8CDD4",
+            "children": []
+          },
+          {
+            "type": "box",
+            "id": "summaryCard",
+            "x": 808,
+            "y": 282,
+            "w": 416,
+            "h": 494,
+            "layout": "stack",
+            "fill": "#E4EFF2",
+            "children": [],
+            "radius": 10
+          },
+          {
+            "type": "label",
+            "id": "summaryTitle",
+            "text": "本次预约",
+            "x": 836,
+            "y": 312,
+            "w": 360,
+            "h": 34,
+            "fontSize": 24,
+            "color": "#173B50",
+            "fontWeight": "bold"
+          },
+          {
+            "type": "label",
+            "id": "summary",
+            "text": {
+              "fn": "concat",
+              "args": [
+                "日期：",
+                {
+                  "widget": {
+                    "ref": "dateField"
+                  }
+                },
+                "\n时段：",
+                {
+                  "widget": {
+                    "ref": "timeField"
+                  }
+                },
+                "\n座位：",
+                {
+                  "variable": "seat"
+                }
+              ]
+            },
+            "x": 836,
+            "y": 374,
+            "w": 360,
+            "h": 109,
+            "fontSize": 18,
+            "color": "#173B50"
+          },
+          {
+            "type": "button",
+            "id": "confirm",
+            "text": "确认预约",
+            "x": 836,
+            "y": 510,
+            "w": 360,
+            "h": 44,
+            "fill": "#167D8D",
+            "color": "#FFFFFF",
+            "fontSize": 16,
+            "radius": 6,
+            "on": {
+              "click": {
+                "cases": [
+                  {
+                    "when": {
+                      "op": "==",
+                      "left": {
+                        "variable": "seat"
+                      },
+                      "right": ""
+                    },
+                    "actions": [
+                      {
+                        "type": "set-panel-state",
+                        "target": {
+                          "ref": "feedback"
+                        },
+                        "state": "invalid"
+                      }
+                    ]
+                  },
+                  {
+                    "else": true,
+                    "actions": [
+                      {
+                        "type": "set-variable",
+                        "variable": "booked",
+                        "value": true
+                      },
+                      {
+                        "type": "set-panel-state",
+                        "target": {
+                          "ref": "feedback"
+                        },
+                        "state": "success"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "label",
+            "id": "footer",
+            "text": "课程原型 · 座位及日期为演示数据，不连接真实预约系统。",
+            "x": 56,
+            "y": 819,
+            "w": 1150,
+            "h": 34,
+            "fontSize": 14,
+            "color": "#173B50"
+          },
+          {
+            "type": "button",
+            "id": "seatA1",
+            "text": "A1",
+            "x": 102,
+            "y": 550,
+            "w": 106,
+            "h": 52,
+            "fill": "#DCECEF",
+            "color": "#173B50",
+            "fontSize": 18,
+            "radius": 6,
+            "selectionGroup": "seats",
+            "styles": {
+              "selected": {
+                "fill": "#167D8D",
+                "color": "#FFFFFF"
+              }
+            },
+            "on": {
+              "click": {
+                "cases": [
+                  {
+                    "when": {
+                      "op": "==",
+                      "left": {
+                        "variable": "booked"
+                      },
+                      "right": false
+                    },
+                    "actions": [
+                      {
+                        "type": "set-variable",
+                        "variable": "seat",
+                        "value": "A1"
+                      },
+                      {
+                        "type": "set-selected",
+                        "target": {
+                          "ref": "seatA1"
+                        },
+                        "selected": true
+                      },
+                      {
+                        "type": "set-panel-state",
+                        "target": {
+                          "ref": "feedback"
+                        },
+                        "state": "idle"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "button",
+            "id": "seatA2",
+            "text": "A2",
+            "x": 234,
+            "y": 550,
+            "w": 106,
+            "h": 52,
+            "fill": "#DCECEF",
+            "color": "#173B50",
+            "fontSize": 18,
+            "radius": 6,
+            "selectionGroup": "seats",
+            "styles": {
+              "selected": {
+                "fill": "#167D8D",
+                "color": "#FFFFFF"
+              }
+            },
+            "on": {
+              "click": {
+                "cases": [
+                  {
+                    "when": {
+                      "op": "==",
+                      "left": {
+                        "variable": "booked"
+                      },
+                      "right": false
+                    },
+                    "actions": [
+                      {
+                        "type": "set-variable",
+                        "variable": "seat",
+                        "value": "A2"
+                      },
+                      {
+                        "type": "set-selected",
+                        "target": {
+                          "ref": "seatA2"
+                        },
+                        "selected": true
+                      },
+                      {
+                        "type": "set-panel-state",
+                        "target": {
+                          "ref": "feedback"
+                        },
+                        "state": "idle"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "button",
+            "id": "seatB1",
+            "text": "B1",
+            "x": 366,
+            "y": 550,
+            "w": 106,
+            "h": 52,
+            "fill": "#DCECEF",
+            "color": "#173B50",
+            "fontSize": 18,
+            "radius": 6,
+            "selectionGroup": "seats",
+            "styles": {
+              "selected": {
+                "fill": "#167D8D",
+                "color": "#FFFFFF"
+              }
+            },
+            "on": {
+              "click": {
+                "cases": [
+                  {
+                    "when": {
+                      "op": "==",
+                      "left": {
+                        "variable": "booked"
+                      },
+                      "right": false
+                    },
+                    "actions": [
+                      {
+                        "type": "set-variable",
+                        "variable": "seat",
+                        "value": "B1"
+                      },
+                      {
+                        "type": "set-selected",
+                        "target": {
+                          "ref": "seatB1"
+                        },
+                        "selected": true
+                      },
+                      {
+                        "type": "set-panel-state",
+                        "target": {
+                          "ref": "feedback"
+                        },
+                        "state": "idle"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "button",
+            "id": "seatB2",
+            "text": "B2",
+            "x": 498,
+            "y": 550,
+            "w": 106,
+            "h": 52,
+            "fill": "#DCECEF",
+            "color": "#173B50",
+            "fontSize": 18,
+            "radius": 6,
+            "selectionGroup": "seats",
+            "styles": {
+              "selected": {
+                "fill": "#167D8D",
+                "color": "#FFFFFF"
+              }
+            },
+            "on": {
+              "click": {
+                "cases": [
+                  {
+                    "when": {
+                      "op": "==",
+                      "left": {
+                        "variable": "booked"
+                      },
+                      "right": false
+                    },
+                    "actions": [
+                      {
+                        "type": "set-variable",
+                        "variable": "seat",
+                        "value": "B2"
+                      },
+                      {
+                        "type": "set-selected",
+                        "target": {
+                          "ref": "seatB2"
+                        },
+                        "selected": true
+                      },
+                      {
+                        "type": "set-panel-state",
+                        "target": {
+                          "ref": "feedback"
+                        },
+                        "state": "idle"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "button",
+            "id": "seatC1",
+            "text": "C1",
+            "x": 102,
+            "y": 654,
+            "w": 106,
+            "h": 52,
+            "fill": "#DCECEF",
+            "color": "#173B50",
+            "fontSize": 18,
+            "radius": 6,
+            "selectionGroup": "seats",
+            "styles": {
+              "selected": {
+                "fill": "#167D8D",
+                "color": "#FFFFFF"
+              }
+            },
+            "on": {
+              "click": {
+                "cases": [
+                  {
+                    "when": {
+                      "op": "==",
+                      "left": {
+                        "variable": "booked"
+                      },
+                      "right": false
+                    },
+                    "actions": [
+                      {
+                        "type": "set-variable",
+                        "variable": "seat",
+                        "value": "C1"
+                      },
+                      {
+                        "type": "set-selected",
+                        "target": {
+                          "ref": "seatC1"
+                        },
+                        "selected": true
+                      },
+                      {
+                        "type": "set-panel-state",
+                        "target": {
+                          "ref": "feedback"
+                        },
+                        "state": "idle"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "button",
+            "id": "seatC2",
+            "text": "C2",
+            "x": 234,
+            "y": 654,
+            "w": 106,
+            "h": 52,
+            "fill": "#DCECEF",
+            "color": "#173B50",
+            "fontSize": 18,
+            "radius": 6,
+            "selectionGroup": "seats",
+            "styles": {
+              "selected": {
+                "fill": "#167D8D",
+                "color": "#FFFFFF"
+              }
+            },
+            "on": {
+              "click": {
+                "cases": [
+                  {
+                    "when": {
+                      "op": "==",
+                      "left": {
+                        "variable": "booked"
+                      },
+                      "right": false
+                    },
+                    "actions": [
+                      {
+                        "type": "set-variable",
+                        "variable": "seat",
+                        "value": "C2"
+                      },
+                      {
+                        "type": "set-selected",
+                        "target": {
+                          "ref": "seatC2"
+                        },
+                        "selected": true
+                      },
+                      {
+                        "type": "set-panel-state",
+                        "target": {
+                          "ref": "feedback"
+                        },
+                        "state": "idle"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "box",
+            "id": "occupied1",
+            "x": 366,
+            "y": 654,
+            "w": 106,
+            "h": 52,
+            "layout": "stack",
+            "fill": "#DDE1E4",
+            "children": [
+              {
+                "type": "label",
+                "id": "occupiedLabel1",
+                "text": "C3 已占用",
+                "x": 8,
+                "y": 14,
+                "w": 94,
+                "h": 26,
+                "fontSize": 14,
+                "color": "#173B50"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "id": "occupied2",
+            "x": 498,
+            "y": 654,
+            "w": 106,
+            "h": 52,
+            "layout": "stack",
+            "fill": "#DDE1E4",
+            "children": [
+              {
+                "type": "label",
+                "id": "occupiedLabel2",
+                "text": "C4 已占用",
+                "x": 8,
+                "y": 14,
+                "w": 94,
+                "h": 26,
+                "fontSize": 14,
+                "color": "#173B50"
+              }
+            ]
+          },
+          {
+            "type": "dynamic-panel",
+            "id": "feedback",
+            "x": 836,
+            "y": 580,
+            "w": 360,
+            "h": 165,
+            "states": [
+              {
+                "id": "idle",
+                "root": {
+                  "type": "box",
+                  "id": "idlebody",
+                  "w": 360,
+                  "h": 165,
+                  "layout": "stack",
+                  "fill": "#E4EFF2",
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "info",
+                      "text": "浅蓝：可选   灰色：已占用\n深青：当前选择",
+                      "x": 0,
+                      "y": 8,
+                      "w": 350,
+                      "h": 65,
+                      "fontSize": 16,
+                      "color": "#173B50"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "invalid",
+                "root": {
+                  "type": "box",
+                  "id": "invalidbody",
+                  "w": 360,
+                  "h": 165,
+                  "layout": "stack",
+                  "fill": "#FCEDE5",
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "error",
+                      "text": "请先选择一个可用座位。",
+                      "x": 12,
+                      "y": 14,
+                      "w": 332,
+                      "h": 58,
+                      "fontSize": 17,
+                      "color": "#173B50"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "success",
+                "root": {
+                  "type": "box",
+                  "id": "successbody",
+                  "w": 360,
+                  "h": 165,
+                  "layout": "stack",
+                  "fill": "#D1E7DD",
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "success",
+                      "text": {
+                        "fn": "concat",
+                        "args": [
+                          "预约成功（演示）\n座位 ",
+                          {
+                            "variable": "seat"
+                          },
+                          " 已为你保留"
+                        ]
+                      },
+                      "x": 12,
+                      "y": 12,
+                      "w": 332,
+                      "h": 66,
+                      "fontSize": 17,
+                      "color": "#173B50"
+                    },
+                    {
+                      "type": "button",
+                      "id": "cancel",
+                      "text": "取消预约",
+                      "x": 12,
+                      "y": 99,
+                      "w": 180,
+                      "h": 40,
+                      "fill": "#167D8D",
+                      "color": "#FFFFFF",
+                      "fontSize": 16,
+                      "radius": 6,
+                      "on": {
+                        "click": [
+                          {
+                            "type": "set-variable",
+                            "variable": "seat",
+                            "value": ""
+                          },
+                          {
+                            "type": "set-variable",
+                            "variable": "booked",
+                            "value": false
+                          },
+                          {
+                            "type": "set-panel-state",
+                            "target": {
+                              "ref": "feedback"
+                            },
+                            "state": "idle"
+                          },
+                          {
+                            "type": "set-selected",
+                            "target": {
+                              "ref": "seatA1"
+                            },
+                            "selected": false
+                          },
+                          {
+                            "type": "set-selected",
+                            "target": {
+                              "ref": "seatA2"
+                            },
+                            "selected": false
+                          },
+                          {
+                            "type": "set-selected",
+                            "target": {
+                              "ref": "seatB1"
+                            },
+                            "selected": false
+                          },
+                          {
+                            "type": "set-selected",
+                            "target": {
+                              "ref": "seatB2"
+                            },
+                            "selected": false
+                          },
+                          {
+                            "type": "set-selected",
+                            "target": {
+                              "ref": "seatC1"
+                            },
+                            "selected": false
+                          },
+                          {
+                            "type": "set-selected",
+                            "target": {
+                              "ref": "seatC2"
+                            },
+                            "selected": false
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mobile",
+      "name": "390px移动布局",
+      "canvas": {
+        "w": 390,
+        "h": 920
+      },
+      "root": {
+        "type": "box",
+        "id": "root",
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 920,
+        "layout": "stack",
+        "fill": "#F2F6F8",
+        "children": [
+          {
+            "type": "box",
+            "id": "mheader",
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 88,
+            "layout": "stack",
+            "fill": "#173B50",
+            "children": []
+          },
+          {
+            "type": "label",
+            "id": "mbrand",
+            "text": "静阅 / 自习室预约",
+            "x": 24,
+            "y": 28,
+            "w": 342,
+            "h": 32,
+            "fontSize": 22,
+            "color": "#FFFFFF"
+          },
+          {
+            "type": "label",
+            "id": "mtitle",
+            "text": "为专注，\n留一个位置。",
+            "x": 24,
+            "y": 120,
+            "w": 342,
+            "h": 96,
+            "fontSize": 32,
+            "color": "#173B50",
+            "fontWeight": "bold"
+          },
+          {
+            "type": "combobox",
+            "id": "mdate",
+            "x": 24,
+            "y": 246,
+            "w": 342,
+            "h": 44,
+            "options": [
+              "12月5日",
+              "12月6日"
+            ],
+            "selectedIndex": 0,
+            "fontSize": 16
+          },
+          {
+            "type": "combobox",
+            "id": "mtime",
+            "x": 24,
+            "y": 307,
+            "w": 342,
+            "h": 44,
+            "options": [
+              "09:00-11:00",
+              "14:00-16:00"
+            ],
+            "selectedIndex": 0,
+            "fontSize": 16
+          },
+          {
+            "type": "label",
+            "id": "maptitle",
+            "text": "二层 · 安静区",
+            "x": 24,
+            "y": 390,
+            "w": 342,
+            "h": 32,
+            "fontSize": 22,
+            "color": "#173B50"
+          },
+          {
+            "type": "box",
+            "id": "msA1",
+            "x": 24,
+            "y": 453,
+            "w": 106,
+            "h": 58,
+            "layout": "stack",
+            "fill": "#DCECEF",
+            "children": [
+              {
+                "type": "label",
+                "id": "mlA1",
+                "text": "A1",
+                "x": 10,
+                "y": 14,
+                "w": 86,
+                "h": 30,
+                "fontSize": 18,
+                "color": "#173B50"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "id": "msA2",
+            "x": 142,
+            "y": 453,
+            "w": 106,
+            "h": 58,
+            "layout": "stack",
+            "fill": "#DCECEF",
+            "children": [
+              {
+                "type": "label",
+                "id": "mlA2",
+                "text": "A2",
+                "x": 10,
+                "y": 14,
+                "w": 86,
+                "h": 30,
+                "fontSize": 18,
+                "color": "#173B50"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "id": "msB1",
+            "x": 260,
+            "y": 453,
+            "w": 106,
+            "h": 58,
+            "layout": "stack",
+            "fill": "#DCECEF",
+            "children": [
+              {
+                "type": "label",
+                "id": "mlB1",
+                "text": "B1",
+                "x": 10,
+                "y": 14,
+                "w": 86,
+                "h": 30,
+                "fontSize": 18,
+                "color": "#173B50"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "id": "msB2",
+            "x": 24,
+            "y": 537,
+            "w": 106,
+            "h": 58,
+            "layout": "stack",
+            "fill": "#DCECEF",
+            "children": [
+              {
+                "type": "label",
+                "id": "mlB2",
+                "text": "B2",
+                "x": 10,
+                "y": 14,
+                "w": 86,
+                "h": 30,
+                "fontSize": 18,
+                "color": "#173B50"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "id": "msC1",
+            "x": 142,
+            "y": 537,
+            "w": 106,
+            "h": 58,
+            "layout": "stack",
+            "fill": "#DCECEF",
+            "children": [
+              {
+                "type": "label",
+                "id": "mlC1",
+                "text": "C1",
+                "x": 10,
+                "y": 14,
+                "w": 86,
+                "h": 30,
+                "fontSize": 18,
+                "color": "#173B50"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "id": "msC2",
+            "x": 260,
+            "y": 537,
+            "w": 106,
+            "h": 58,
+            "layout": "stack",
+            "fill": "#DCECEF",
+            "children": [
+              {
+                "type": "label",
+                "id": "mlC2",
+                "text": "C2",
+                "x": 10,
+                "y": 14,
+                "w": 86,
+                "h": 30,
+                "fontSize": 18,
+                "color": "#173B50"
+              }
+            ]
+          },
+          {
+            "type": "label",
+            "id": "msummary",
+            "text": "12月5日 / 09:00-11:00\n座位：尚未选择",
+            "x": 24,
+            "y": 671,
+            "w": 342,
+            "h": 72,
+            "fontSize": 18,
+            "color": "#173B50"
+          },
+          {
+            "type": "button",
+            "id": "mconfirm",
+            "text": "确认预约 · 布局示意",
+            "x": 24,
+            "y": 780,
+            "w": 342,
+            "h": 48,
+            "fill": "#167D8D",
+            "color": "#FFFFFF",
+            "fontSize": 16,
+            "radius": 6
+          },
+          {
+            "type": "label",
+            "id": "mnote",
+            "text": "390px移动布局稿；桌面页可交互。",
+            "x": 24,
+            "y": 855,
+            "w": 342,
+            "h": 40,
+            "fontSize": 14,
+            "color": "#173B50"
+          }
+        ]
+      }
+    }
+  ]
+}

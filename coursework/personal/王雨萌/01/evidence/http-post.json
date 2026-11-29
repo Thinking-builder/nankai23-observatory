@@ -1,0 +1,134 @@
+{
+  "capturedAt": "2026-11-29T05:21:46.154570+00:00",
+  "request": {
+    "method": "POST",
+    "url": "https://httpbin.org/post",
+    "headers": [
+      {
+        "name": ":authority",
+        "value": "httpbin.org"
+      },
+      {
+        "name": ":method",
+        "value": "POST"
+      },
+      {
+        "name": ":path",
+        "value": "/post"
+      },
+      {
+        "name": ":scheme",
+        "value": "https"
+      },
+      {
+        "name": "accept",
+        "value": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+      },
+      {
+        "name": "accept-encoding",
+        "value": "gzip, deflate, br, zstd"
+      },
+      {
+        "name": "accept-language",
+        "value": "zh-CN,zh;q=0.9"
+      },
+      {
+        "name": "cache-control",
+        "value": "max-age=0"
+      },
+      {
+        "name": "content-length",
+        "value": "180"
+      },
+      {
+        "name": "content-type",
+        "value": "application/x-www-form-urlencoded"
+      },
+      {
+        "name": "origin",
+        "value": "https://httpbin.org"
+      },
+      {
+        "name": "priority",
+        "value": "u=0, i"
+      },
+      {
+        "name": "referer",
+        "value": "https://httpbin.org/forms/post"
+      },
+      {
+        "name": "sec-ch-ua",
+        "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\""
+      },
+      {
+        "name": "sec-ch-ua-mobile",
+        "value": "?0"
+      },
+      {
+        "name": "sec-ch-ua-platform",
+        "value": "\"macOS\""
+      },
+      {
+        "name": "sec-fetch-dest",
+        "value": "document"
+      },
+      {
+        "name": "sec-fetch-mode",
+        "value": "navigate"
+      },
+      {
+        "name": "sec-fetch-site",
+        "value": "same-origin"
+      },
+      {
+        "name": "sec-fetch-user",
+        "value": "?1"
+      },
+      {
+        "name": "upgrade-insecure-requests",
+        "value": "1"
+      },
+      {
+        "name": "user-agent",
+        "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      }
+    ],
+    "body": "custname=Demo+Student&custtel=00000000000&custemail=demo%40example.com&size=small&topping=cheese&topping=onion&delivery=18%3A30&comments=Public+HTTP+form+exercise%3B+no+real+order."
+  },
+  "response": {
+    "status": 200,
+    "statusText": "",
+    "headers": [
+      {
+        "name": "access-control-allow-credentials",
+        "value": "true"
+      },
+      {
+        "name": "access-control-allow-origin",
+        "value": "https://httpbin.org"
+      },
+      {
+        "name": "access-control-expose-headers",
+        "value": "Retry-After, RateLimit, RateLimit-Policy, WWW-Authenticate"
+      },
+      {
+        "name": "content-length",
+        "value": "1440"
+      },
+      {
+        "name": "content-type",
+        "value": "application/json"
+      },
+      {
+        "name": "date",
+        "value": "Sun, 29 Nov 2026 05:21:48 GMT"
+      },
+      {
+        "name": "x-content-type-options",
+        "value": "nosniff"
+      }
+    ],
+    "body": "{\n  \"args\": {},\n  \"headers\": {\n    \"Accept\": \"text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7\",\n    \"Accept-Encoding\": \"gzip, deflate, br, zstd\",\n    \"Accept-Language\": \"zh-CN,zh;q=0.9\",\n    \"Cache-Control\": \"max-age=0\",\n    \"Content-Length\": \"180\",\n    \"Content-Type\": \"application/x-www-form-urlencoded\",\n    \"Host\": \"httpbin.org\",\n    \"Origin\": \"https://httpbin.org\",\n    \"Priority\": \"u=0, i\",\n    \"Referer\": \"https://httpbin.org/forms/post\",\n    \"Sec-Ch-Ua\": \"\\\"Chromium\\\";v=\\\"158\\\", \\\"Not.A/Brand\\\";v=\\\"24\\\", \\\"Google Chrome\\\";v=\\\"158\\\"\",\n    \"Sec-Ch-Ua-Mobile\": \"?0\",\n    \"Sec-Ch-Ua-Platform\": \"\\\"macOS\\\"\",\n    \"Sec-Fetch-Dest\": \"document\",\n    \"Sec-Fetch-Mode\": \"navigate\",\n    \"Sec-Fetch-Site\": \"same-origin\",\n    \"Sec-Fetch-User\": \"?1\",\n    \"Upgrade-Insecure-Requests\": \"1\",\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\"\n  },\n  \"method\": \"POST\",\n  \"origin\": \"[REDACTED client IP]\",\n  \"url\": \"https://httpbin.org/post\",\n  \"data\": \"\",\n  \"files\": {},\n  \"form\": {\n    \"comments\": \"Public HTTP form exercise; no real order.\",\n    \"custemail\": \"demo@example.com\",\n    \"custname\": \"Demo Student\",\n    \"custtel\": \"00000000000\",\n    \"delivery\": \"18:30\",\n    \"size\": \"small\",\n    \"topping\": [\n      \"cheese\",\n      \"onion\"\n    ]\n  },\n  \"json\": null\n}"
+  },
+  "redaction": "Cookies/authentication headers and echoed client IP removed; HTTP fields otherwise captured from Chrome."
+}

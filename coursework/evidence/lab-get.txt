@@ -1,31 +1,25 @@
-GET http://127.0.0.1:8080/lab/api?category=1
+GET http://127.0.0.1:8090/lab/api?category=1
 Accept: */*
 Accept-Encoding: gzip, deflate, br, zstd
-Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6
 Connection: keep-alive
-Host: 127.0.0.1:8080
-Referer: http://127.0.0.1:8080/lab
+Host: 127.0.0.1:8090
+Referer: http://127.0.0.1:8090/lab
 Sec-Fetch-Dest: empty
 Sec-Fetch-Mode: cors
 Sec-Fetch-Site: same-origin
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0
-sec-ch-ua: "Not-A.Brand";v="99", "Microsoft Edge";v="157", "Chromium";v="157"
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36
+sec-ch-ua: "HeadlessChrome";v="159", "Not/A)Brand";v="8", "Chromium";v="159"
 sec-ch-ua-mobile: ?0
-sec-ch-ua-platform: "Windows"
+sec-ch-ua-platform: "macOS"
 
 
 
 HTTP 200 OK
-Cache-Control: no-store, no-cache, must-revalidate
 Connection: close
-Content-Type: application/json; charset=utf-8
-Date: Wed, 18 Nov 2026 11:44:30 GMT
-Expires: Thu, 19 Nov 1981 08:52:00 GMT
-Host: 127.0.0.1:8080
-Pragma: no-cache
-Referrer-Policy: same-origin
-X-Content-Type-Options: nosniff
-X-Powered-By: PHP/8.4.27
+Content-Type: application/json; charset=UTF-8
+Date: Sat, 28 Nov 2026 18:44:46 GMT
+Host: 127.0.0.1:8090
+X-Powered-By: PHP/8.5.13
 
 {
   "method": "GET",

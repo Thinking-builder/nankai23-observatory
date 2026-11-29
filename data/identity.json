@@ -5,17 +5,19 @@
       "name": "王雨萌",
       "student_id": "2311819",
       "role": "组长",
-      "contribution": "",
+      "contribution": "前台Portal模型、SiteController控制器及site视图；共同完成数据库和报告；工作量50%。",
       "personal_source": "王雨萌",
-      "responsibility": "项目统筹、前台页面与交互维护。"
+      "responsibility": "项目统筹、前台页面与交互维护。",
+      "workload_percent": 50
     },
     {
       "name": "欧阳子恒",
       "student_id": "2313212",
       "role": "组员",
-      "contribution": "",
+      "contribution": "后台Admin模型、AdminController控制器及admin视图；共同完成数据库和报告；工作量50%。",
       "personal_source": "欧阳子恒",
-      "responsibility": "后台功能、数据库与部署维护。"
+      "responsibility": "后台功能、数据库与部署维护。",
+      "workload_percent": 50
     }
   ]
 }

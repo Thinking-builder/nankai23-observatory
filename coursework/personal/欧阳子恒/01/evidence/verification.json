@@ -1,0 +1,15 @@
+{
+  "owner": "欧阳子恒",
+  "website": "https://jsonplaceholder.typicode.com/",
+  "browser": "Chrome/158.0.8127.88",
+  "capturedAt": "2026-11-29T05:22:09.834838+00:00",
+  "checks": [
+    "real page GET 200 and POST 201",
+    "jQuery code visibility before/after and restore",
+    "no duplicate injection",
+    "extension GET/POST and persistence",
+    "offline error hides stale response",
+    "clear persisted results",
+    "unsupported page disables all actions"
+  ]
+}

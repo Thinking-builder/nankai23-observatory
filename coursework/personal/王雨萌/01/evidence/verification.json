@@ -1,0 +1,16 @@
+{
+  "owner": "王雨萌",
+  "website": "https://httpbin.org/forms/post",
+  "browser": "Chrome/158.0.8127.88",
+  "capturedAt": "2026-11-29T05:21:49.631809+00:00",
+  "checks": [
+    "native form POST 200",
+    "GET query echo 200",
+    "draft persistence and restoration across reload",
+    "radio, multiple checkboxes and time restored",
+    "restore sends no POST",
+    "clear and empty restore",
+    "jQuery toggles and no duplicate injection",
+    "unsupported page disables all actions"
+  ]
+}

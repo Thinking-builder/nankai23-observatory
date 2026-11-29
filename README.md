@@ -17,7 +17,7 @@ sh scripts/serve.sh
 
 自定义 PHP 路径可设置 PHP_BIN。当前机器可使用 `PHP_BIN="$PWD/runtime/php-conda/bin/php" sh scripts/serve.sh`。Windows 可运行 `powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1` 完成依赖、初始化、建库、管理员创建和启动，重复运行使用 scripts/serve.ps1。
 
-主站为 http://127.0.0.1:8080/，后台为 http://127.0.0.1:8083/admin，原 /admin 路径自动跳转。实验为 /lab 和 /lab?variant=queue，作业下载为 /downloads。
+主站为 http://127.0.0.1:8080/，后台为 http://127.0.0.1:8083/admin，原 /admin 路径自动跳转。项目交互示例（非个人作业一）为 /lab 和 /lab?variant=queue，作业下载为 /downloads。
 
 首次创建管理员时，在当前终端设置 OBS_ADMIN_PASSWORD，然后运行 `php yii admin/create 用户名`，完成后清除变量。已有账号的密码哈希和业务数据可直接沿用。初始化会生成本机 Cookie 签名密钥，运行 `php init --env=Production` 可切换生产环境。
 
@@ -50,10 +50,15 @@ python -m playwright install chromium
 python scripts/package.py
 ```
 
-各项报告 PDF 位于 coursework/personal/姓名/01–03/报告.pdf。个人 ZIP 在 data/personal，每人合集在 runtime/个人作业。团队 PDF、展示文件与录屏在 data/team。打包会按 data/identity.json 生成学号及姓名文件名，并同步更新站点下载清单。
+界面更新后，先运行 `python scripts/refresh_evidence.py` 重新采集团队/原型/WordPress截图；另运行 `python scripts/capture_assignment_one.py` 采集两人的外部网页与Google Chrome扩展证据，再打包。截图后台流程使用独立数据库副本；本机 WordPress 8081/8082 需先运行。正式提交的源码无需包含 runtime 中的账号或构建缓存。
 
-讲义中的表前缀、关系、状态和日期设计在 data/install.sql 中保留。Yii2 MVC、前后台布局、资产管理、CSRF、身份认证、日志和 Migration 已接入。成员实际编写的文件及工作量需由本人核实，避免把维护分工当成个人创作记录。
+各项报告 PDF 位于 coursework/personal/姓名/01–03/报告.pdf。个人 ZIP 在 data/personal，每人合集在 runtime/个人作业。团队六份 PDF（含课程允许的项目展示 PDF）与录屏在 data/team。打包会按 data/identity.json 生成学号及姓名文件名，并同步更新站点下载清单。
+
+讲义中的表前缀、关系、状态和日期设计在 data/install.sql 中保留。Yii2 MVC、前后台布局、资产管理、CSRF、身份认证、日志和 Migration 已接入。成员已确认：王雨萌负责前台 Portal / SiteController / site 视图；欧阳子恒负责后台 Admin / AdminController / admin 视图。数据库与报告共同完成，工作量各50%。课程要求逐项核对见 coursework/课程要求核对.md。
 
 ## 素材
 
 首屏和 WordPress 主题使用 NASA 的 M42 猎户座大星云影像，署名 NASA、ESA、M. Robberto（STScI/ESA）和 Hubble Space Telescope Orion Treasury Project Team。影像来源为 https://science.nasa.gov/image-detail/orion-nebula-xlarge_web/ 。jQuery 保留 MIT 许可头，Yii2 依赖及许可证由 Composer 管理。
+
+
+个人作业一使用两个不同外部网站：王雨萌为httpbin表单、jQuery摘要与Chrome表单草稿助手；欧阳子恒为JSONPlaceholder、jQuery示例折叠与Chrome接口响应对照器。每人01目录有独立证据、复现说明和Manifest V3源码。本地jQuery及MIT许可随扩展提交。仅重建作业一使用 `python scripts/package.py --personal-only --assignment 1`，不会重写作业二、三。关联团队报告使用 `python scripts/package.py --team-docs 实现文档 项目展示` 定向构建。

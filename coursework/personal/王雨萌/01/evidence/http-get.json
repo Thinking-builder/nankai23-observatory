@@ -1,0 +1,110 @@
+{
+  "capturedAt": "2026-11-29T05:21:45.612819+00:00",
+  "request": {
+    "method": "GET",
+    "url": "https://httpbin.org/get?exercise=form-draft",
+    "headers": [
+      {
+        "name": ":authority",
+        "value": "httpbin.org"
+      },
+      {
+        "name": ":method",
+        "value": "GET"
+      },
+      {
+        "name": ":path",
+        "value": "/get?exercise=form-draft"
+      },
+      {
+        "name": ":scheme",
+        "value": "https"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "accept-encoding",
+        "value": "gzip, deflate, br, zstd"
+      },
+      {
+        "name": "accept-language",
+        "value": "zh-CN,zh;q=0.9"
+      },
+      {
+        "name": "priority",
+        "value": "u=1, i"
+      },
+      {
+        "name": "referer",
+        "value": "https://httpbin.org/forms/post"
+      },
+      {
+        "name": "sec-ch-ua",
+        "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\""
+      },
+      {
+        "name": "sec-ch-ua-mobile",
+        "value": "?0"
+      },
+      {
+        "name": "sec-ch-ua-platform",
+        "value": "\"macOS\""
+      },
+      {
+        "name": "sec-fetch-dest",
+        "value": "empty"
+      },
+      {
+        "name": "sec-fetch-mode",
+        "value": "cors"
+      },
+      {
+        "name": "sec-fetch-site",
+        "value": "same-origin"
+      },
+      {
+        "name": "user-agent",
+        "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      }
+    ],
+    "body": ""
+  },
+  "response": {
+    "status": 200,
+    "statusText": "",
+    "headers": [
+      {
+        "name": "access-control-allow-credentials",
+        "value": "true"
+      },
+      {
+        "name": "access-control-allow-origin",
+        "value": "*"
+      },
+      {
+        "name": "access-control-expose-headers",
+        "value": "Retry-After, RateLimit, RateLimit-Policy, WWW-Authenticate"
+      },
+      {
+        "name": "content-length",
+        "value": "797"
+      },
+      {
+        "name": "content-type",
+        "value": "application/json"
+      },
+      {
+        "name": "date",
+        "value": "Sun, 29 Nov 2026 05:21:47 GMT"
+      },
+      {
+        "name": "x-content-type-options",
+        "value": "nosniff"
+      }
+    ],
+    "body": "{\n  \"args\": {\n    \"exercise\": \"form-draft\"\n  },\n  \"headers\": {\n    \"Accept\": \"*/*\",\n    \"Accept-Encoding\": \"gzip, deflate, br, zstd\",\n    \"Accept-Language\": \"zh-CN,zh;q=0.9\",\n    \"Host\": \"httpbin.org\",\n    \"Priority\": \"u=1, i\",\n    \"Referer\": \"https://httpbin.org/forms/post\",\n    \"Sec-Ch-Ua\": \"\\\"Chromium\\\";v=\\\"158\\\", \\\"Not.A/Brand\\\";v=\\\"24\\\", \\\"Google Chrome\\\";v=\\\"158\\\"\",\n    \"Sec-Ch-Ua-Mobile\": \"?0\",\n    \"Sec-Ch-Ua-Platform\": \"\\\"macOS\\\"\",\n    \"Sec-Fetch-Dest\": \"empty\",\n    \"Sec-Fetch-Mode\": \"cors\",\n    \"Sec-Fetch-Site\": \"same-origin\",\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36\"\n  },\n  \"method\": \"GET\",\n  \"origin\": \"[REDACTED client IP]\",\n  \"url\": \"https://httpbin.org/get?exercise=form-draft\"\n}"
+  },
+  "redaction": "Cookies/authentication headers and echoed client IP removed; HTTP fields otherwise captured from Chrome."
+}

@@ -1,0 +1,166 @@
+{
+  "capturedAt": "2026-11-29T05:21:56.676756+00:00",
+  "request": {
+    "method": "GET",
+    "url": "https://jsonplaceholder.typicode.com/posts/1",
+    "headers": [
+      {
+        "name": ":authority",
+        "value": "jsonplaceholder.typicode.com"
+      },
+      {
+        "name": ":method",
+        "value": "GET"
+      },
+      {
+        "name": ":path",
+        "value": "/posts/1"
+      },
+      {
+        "name": ":scheme",
+        "value": "https"
+      },
+      {
+        "name": "accept",
+        "value": "*/*"
+      },
+      {
+        "name": "accept-encoding",
+        "value": "gzip, deflate, br, zstd"
+      },
+      {
+        "name": "accept-language",
+        "value": "zh-CN,zh;q=0.9"
+      },
+      {
+        "name": "priority",
+        "value": "u=1, i"
+      },
+      {
+        "name": "referer",
+        "value": "https://jsonplaceholder.typicode.com/"
+      },
+      {
+        "name": "sec-ch-ua",
+        "value": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\""
+      },
+      {
+        "name": "sec-ch-ua-mobile",
+        "value": "?0"
+      },
+      {
+        "name": "sec-ch-ua-platform",
+        "value": "\"macOS\""
+      },
+      {
+        "name": "sec-fetch-dest",
+        "value": "empty"
+      },
+      {
+        "name": "sec-fetch-mode",
+        "value": "cors"
+      },
+      {
+        "name": "sec-fetch-site",
+        "value": "same-origin"
+      },
+      {
+        "name": "user-agent",
+        "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      }
+    ],
+    "body": ""
+  },
+  "response": {
+    "status": 200,
+    "statusText": "",
+    "headers": [
+      {
+        "name": "access-control-allow-credentials",
+        "value": "true"
+      },
+      {
+        "name": "age",
+        "value": "18062"
+      },
+      {
+        "name": "alt-svc",
+        "value": "h3=\":443\"; ma=86400"
+      },
+      {
+        "name": "cache-control",
+        "value": "max-age=43200"
+      },
+      {
+        "name": "cf-cache-status",
+        "value": "HIT"
+      },
+      {
+        "name": "cf-ray",
+        "value": "a61f2bf67b73d775-NRT"
+      },
+      {
+        "name": "content-encoding",
+        "value": "zstd"
+      },
+      {
+        "name": "content-type",
+        "value": "application/json; charset=utf-8"
+      },
+      {
+        "name": "date",
+        "value": "Sun, 29 Nov 2026 05:21:56 GMT"
+      },
+      {
+        "name": "etag",
+        "value": "W/\"124-yiKdLzqO5gfBrJFrcdJ8Yq0LGnU\""
+      },
+      {
+        "name": "expires",
+        "value": "-1"
+      },
+      {
+        "name": "nel",
+        "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+      },
+      {
+        "name": "pragma",
+        "value": "no-cache"
+      },
+      {
+        "name": "report-to",
+        "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=2CsEv2mxBEZ0GtQ8QVcaM5tz9T6szhDSkBQJJKOw9DseW73EfWJL29N%2BVM%2BF3gyjxhs2aCk%2FjUcuZSs7OGAWK5q%2BsXbKfUJWqAEasd6sx%2BsSGHZqWOP4CxRGu46R89nALXvf8AxyTp6rqMZMTN1X\"}]}"
+      },
+      {
+        "name": "server",
+        "value": "cloudflare"
+      },
+      {
+        "name": "vary",
+        "value": "Origin, Accept-Encoding"
+      },
+      {
+        "name": "x-content-type-options",
+        "value": "nosniff"
+      },
+      {
+        "name": "x-powered-by",
+        "value": "Express"
+      },
+      {
+        "name": "x-ratelimit-limit",
+        "value": "3600000"
+      },
+      {
+        "name": "x-ratelimit-remaining",
+        "value": "3599999"
+      },
+      {
+        "name": "x-ratelimit-reset",
+        "value": "1790812826"
+      }
+    ],
+    "body": "{\n  \"userId\": 1,\n  \"id\": 1,\n  \"title\": \"sunt aut facere repellat provident occaecati excepturi optio reprehenderit\",\n  \"body\": \"quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto\"\n}"
+  },
+  "redaction": "Cookies/authentication headers and echoed client IP removed; HTTP fields otherwise captured from Chrome."
+}

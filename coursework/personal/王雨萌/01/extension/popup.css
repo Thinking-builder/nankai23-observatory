@@ -1,8 +1,1 @@
-body { width:310px; margin:0; padding:16px; background:#f5f1ff; color:#262143; font:14px system-ui,sans-serif; }
-h1 { margin:0 0 14px; font-size:22px; }
-label { display:block; font-weight:700; }
-textarea { box-sizing:border-box; width:100%; margin:6px 0; border:1px solid #a49cc5; border-radius:6px; padding:8px; }
-button { padding:6px 9px; border:1px solid #685795; border-radius:6px; background:white; color:inherit; }
-button:not(:disabled) { cursor:pointer; }
-button:disabled { opacity:.5; }
-#status { min-height:1.2em; }
+*{box-sizing:border-box}body{margin:0;width:390px;padding:20px;background:#fbf8f1;color:#29251f;font:14px/1.65 system-ui,sans-serif}h1{font-size:22px;margin:0 0 4px}p{margin:7px 0 14px}.muted{color:#6d665c}button{font:inherit;padding:8px 12px;border:1px solid #867965;background:#fffdf9;color:inherit;cursor:pointer;border-radius:3px}button:hover{background:#eee7da}button:focus-visible{outline:3px solid #a25f2e;outline-offset:2px}button:disabled{opacity:.45;cursor:default}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}#status{padding:10px 0;border-block:1px solid #d8cfbf;min-height:46px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eee9df;padding:12px;font:12px/1.6 ui-monospace,monospace;max-height:290px;overflow:auto}a{color:inherit}label{display:block;margin-top:10px}input{width:100%;padding:6px;font:inherit;border:1px solid #aaa}small{font-size:12px}.primary{background:#47372c;color:#fff}.primary:hover{background:#68513f}

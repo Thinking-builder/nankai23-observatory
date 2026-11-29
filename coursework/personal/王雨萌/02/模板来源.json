@@ -1,0 +1,27 @@
+{
+  "owner": "王雨萌",
+  "purpose": "个人作业二中的团队模板建议，不代表已采用，不改变团队实现",
+  "checked_on": "2026-11-29",
+  "templates": [
+    {
+      "role": "前台",
+      "name": "Bootstrap Blog",
+      "demo": "https://getbootstrap.com/docs/5.3/examples/blog/",
+      "source": "https://getbootstrap.com/docs/5.3/examples/",
+      "license": "MIT（Bootstrap代码）；仅引用官方演示作为个人选型证据",
+      "license_url": "https://getbootstrap.com/docs/5.3/about/license/",
+      "why": "团队笔记需要连续阅读、摘要及主题索引，Blog的正文主列与侧栏适合解释性内容。",
+      "tradeoff": "偏重文章阅读，不能直接替代团队的观测图表与目录，需要另外组织数据区域。"
+    },
+    {
+      "role": "后台",
+      "name": "Bootstrap Dashboard",
+      "demo": "https://getbootstrap.com/docs/5.3/examples/dashboard/",
+      "source": "https://getbootstrap.com/docs/5.3/examples/",
+      "license": "MIT（Bootstrap代码）；保留官方来源",
+      "license_url": "https://getbootstrap.com/docs/5.3/about/license/",
+      "why": "固定导航与内容区适合在成员编辑、发布和审核之间切换。",
+      "tradeoff": "官方示例只有基础框架，登录、权限和业务表单仍需项目实现。"
+    }
+  ]
+}

@@ -1,8 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "网页摘录夹",
-  "version": "1.0.0",
-  "description": "把当前网页的标题和链接保存为可复制的 Markdown 摘录。",
-  "permissions": ["activeTab", "storage"],
-  "action": {"default_popup": "popup.html", "default_title": "网页摘录夹"}
+  "name": "表单草稿助手",
+  "version": "2.0.0",
+  "description": "在httpbin公开表单中保存与恢复本地草稿，并运行jQuery摘要实验。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "表单草稿助手"
+  }
 }

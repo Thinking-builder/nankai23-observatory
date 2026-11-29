@@ -15,6 +15,7 @@ EDGE = Path(os.environ.get("ProgramFiles(x86)", "")) / "Microsoft/Edge/Applicati
 
 
 def save(page, name, **options):
+    page.evaluate("document.fonts.ready")
     page.screenshot(path=EVIDENCE / (name + ".png"), animations="disabled", **options)
 
 

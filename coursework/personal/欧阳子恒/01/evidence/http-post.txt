@@ -1,0 +1,56 @@
+POST https://jsonplaceholder.typicode.com/posts
+:authority: jsonplaceholder.typicode.com
+:method: POST
+:path: /posts
+:scheme: https
+accept: */*
+accept-encoding: gzip, deflate, br, zstd
+accept-language: zh-CN,zh;q=0.9
+content-length: 78
+content-type: application/json; charset=UTF-8
+origin: https://jsonplaceholder.typicode.com
+priority: u=1, i
+referer: https://jsonplaceholder.typicode.com/
+sec-ch-ua: "Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "macOS"
+sec-fetch-dest: empty
+sec-fetch-mode: cors
+sec-fetch-site: same-origin
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+
+{"title":"Course request example","body":"A public API experiment","userId":1}
+
+HTTP 201 
+access-control-allow-credentials: true
+access-control-allow-origin: https://jsonplaceholder.typicode.com
+access-control-expose-headers: Location
+alt-svc: h3=":443"; ma=86400
+cache-control: no-cache
+cf-cache-status: DYNAMIC
+cf-ray: a61f2bfd7caed775-NRT
+content-length: 104
+content-type: application/json; charset=utf-8
+date: Sun, 29 Nov 2026 05:21:58 GMT
+etag: W/"68-ihI9BPiC33nM2jXjzEackFUc9zQ"
+expires: -1
+location: https://jsonplaceholder.typicode.com/posts/101
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+pragma: no-cache
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=artswuUrDrSalHV9HHQV%2FWj1o980Vekgt9zBRnNt6rZqDO59e3paLADmcWAUmwRCdG4BuhWv8CmylYuUB1oMh5yQII2tZb%2B7y8xjy7XFWEwuv0ol1x%2FcVbLieC9taqsZw0UExk0Zr6gCNN1M95y2"}]}
+server: cloudflare
+vary: Origin, X-HTTP-Method-Override, Accept-Encoding
+x-content-type-options: nosniff
+x-powered-by: Express
+x-ratelimit-limit: 3600000
+x-ratelimit-remaining: 3599998
+x-ratelimit-reset: 1795933161
+
+{
+  "title": "Course request example",
+  "body": "A public API experiment",
+  "userId": 1,
+  "id": 101
+}
+
+[脱敏说明] Cookies/authentication headers and echoed client IP removed; HTTP fields otherwise captured from Chrome.

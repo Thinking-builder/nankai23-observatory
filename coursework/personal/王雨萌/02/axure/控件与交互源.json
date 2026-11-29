@@ -1,0 +1,617 @@
+{
+  "language": "rp/1",
+  "target": 11,
+  "name": "校园读书分享会报名",
+  "theme": "enterprise-light",
+  "domain": "web",
+  "variables": {
+    "who": {
+      "type": "text",
+      "value": ""
+    },
+    "email": {
+      "type": "text",
+      "value": ""
+    },
+    "session": {
+      "type": "text",
+      "value": ""
+    }
+  },
+  "pages": [
+    {
+      "id": "desktop",
+      "name": "桌面报名交互",
+      "canvas": {
+        "w": 1280,
+        "h": 900
+      },
+      "root": {
+        "type": "box",
+        "id": "root",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 900,
+        "layout": "stack",
+        "fill": "#FAF6EF",
+        "children": [
+          {
+            "type": "label",
+            "id": "brand",
+            "text": "校园阅读 · 活动报名",
+            "x": 64,
+            "y": 34,
+            "w": 600,
+            "h": 30,
+            "fontSize": 18,
+            "color": "#41352D"
+          },
+          {
+            "type": "label",
+            "id": "edition",
+            "text": "READING ROOM / 01",
+            "x": 64,
+            "y": 118,
+            "w": 570,
+            "h": 30,
+            "fontSize": 16,
+            "color": "#944F37"
+          },
+          {
+            "type": "label",
+            "id": "title",
+            "text": "把一本书，\n讲给另一位同学",
+            "x": 64,
+            "y": 171,
+            "w": 560,
+            "h": 136,
+            "fontSize": 44,
+            "color": "#41352D",
+            "fontWeight": "bold"
+          },
+          {
+            "type": "label",
+            "id": "intro",
+            "text": "校园读书分享会",
+            "x": 64,
+            "y": 335,
+            "w": 530,
+            "h": 42,
+            "fontSize": 26,
+            "color": "#41352D"
+          },
+          {
+            "type": "label",
+            "id": "desc",
+            "text": "带来一本最近读过的书，分享一个让你停下来的段落。\n不需要演讲经验，只需要愿意倾听与表达。",
+            "x": 64,
+            "y": 399,
+            "w": 550,
+            "h": 82,
+            "fontSize": 20,
+            "color": "#41352D"
+          },
+          {
+            "type": "box",
+            "id": "line",
+            "x": 64,
+            "y": 510,
+            "w": 520,
+            "h": 2,
+            "layout": "stack",
+            "fill": "#D8C9B8",
+            "children": []
+          },
+          {
+            "type": "label",
+            "id": "meta",
+            "text": "12月5日 · 周六下午\n示例校园图书馆 / 共享空间\n每场 12 人，约 60 分钟",
+            "x": 64,
+            "y": 541,
+            "w": 550,
+            "h": 112,
+            "fontSize": 20,
+            "color": "#41352D"
+          },
+          {
+            "type": "label",
+            "id": "note",
+            "text": "课程交互原型 · 示例活动，不产生真实报名",
+            "x": 64,
+            "y": 813,
+            "w": 650,
+            "h": 30,
+            "fontSize": 14,
+            "color": "#7B6B5C"
+          },
+          {
+            "type": "box",
+            "id": "card",
+            "x": 688,
+            "y": 114,
+            "w": 528,
+            "h": 658,
+            "layout": "stack",
+            "fill": "#FFFFFF",
+            "children": [],
+            "radius": 12
+          },
+          {
+            "type": "label",
+            "id": "formtitle",
+            "text": "预留一个分享席位",
+            "x": 732,
+            "y": 146,
+            "w": 440,
+            "h": 40,
+            "fontSize": 26,
+            "color": "#41352D",
+            "fontWeight": "bold"
+          },
+          {
+            "type": "label",
+            "id": "labelname",
+            "text": "姓名",
+            "x": 732,
+            "y": 215,
+            "w": 440,
+            "h": 26,
+            "fontSize": 16,
+            "color": "#41352D"
+          },
+          {
+            "type": "input",
+            "id": "nameField",
+            "x": 732,
+            "y": 246,
+            "w": 440,
+            "h": 44,
+            "value": "",
+            "fill": "#FFFFFF",
+            "stroke": "#CCBEB0",
+            "fontSize": 16
+          },
+          {
+            "type": "label",
+            "id": "labelemail",
+            "text": "邮箱",
+            "x": 732,
+            "y": 310,
+            "w": 440,
+            "h": 26,
+            "fontSize": 16,
+            "color": "#41352D"
+          },
+          {
+            "type": "input",
+            "id": "emailField",
+            "x": 732,
+            "y": 341,
+            "w": 440,
+            "h": 44,
+            "value": "",
+            "fill": "#FFFFFF",
+            "stroke": "#CCBEB0",
+            "fontSize": 16
+          },
+          {
+            "type": "label",
+            "id": "labelsession",
+            "text": "分享场次",
+            "x": 732,
+            "y": 405,
+            "w": 440,
+            "h": 26,
+            "fontSize": 16,
+            "color": "#41352D"
+          },
+          {
+            "type": "combobox",
+            "id": "sessionField",
+            "x": 732,
+            "y": 436,
+            "w": 440,
+            "h": 44,
+            "options": [
+              "请选择场次",
+              "周六14:00-15:00",
+              "周六15:30-16:30"
+            ],
+            "selectedIndex": 0,
+            "fontSize": 16
+          },
+          {
+            "type": "button",
+            "id": "submit",
+            "text": "确认报名",
+            "x": 732,
+            "y": 507,
+            "w": 440,
+            "h": 44,
+            "fill": "#944F37",
+            "color": "#FFFFFF",
+            "fontSize": 16,
+            "radius": 6,
+            "on": {
+              "click": {
+                "cases": [
+                  {
+                    "when": {
+                      "op": "||",
+                      "left": {
+                        "op": "||",
+                        "left": {
+                          "op": "==",
+                          "left": {
+                            "widget": {
+                              "ref": "nameField"
+                            }
+                          },
+                          "right": ""
+                        },
+                        "right": {
+                          "fn": "not",
+                          "args": [
+                            {
+                              "fn": "contains",
+                              "args": [
+                                {
+                                  "widget": {
+                                    "ref": "emailField"
+                                  }
+                                },
+                                "@"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "right": {
+                        "op": "==",
+                        "left": {
+                          "widget": {
+                            "ref": "sessionField"
+                          }
+                        },
+                        "right": "请选择场次"
+                      }
+                    },
+                    "actions": [
+                      {
+                        "type": "set-panel-state",
+                        "target": {
+                          "ref": "feedback"
+                        },
+                        "state": "invalid"
+                      }
+                    ]
+                  },
+                  {
+                    "else": true,
+                    "actions": [
+                      {
+                        "type": "set-variable",
+                        "variable": "who",
+                        "value": {
+                          "widget": {
+                            "ref": "nameField"
+                          }
+                        }
+                      },
+                      {
+                        "type": "set-variable",
+                        "variable": "email",
+                        "value": {
+                          "widget": {
+                            "ref": "emailField"
+                          }
+                        }
+                      },
+                      {
+                        "type": "set-variable",
+                        "variable": "session",
+                        "value": {
+                          "widget": {
+                            "ref": "sessionField"
+                          }
+                        }
+                      },
+                      {
+                        "type": "set-panel-state",
+                        "target": {
+                          "ref": "feedback"
+                        },
+                        "state": "success"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "dynamic-panel",
+            "id": "feedback",
+            "x": 732,
+            "y": 578,
+            "w": 440,
+            "h": 145,
+            "states": [
+              {
+                "id": "idle",
+                "root": {
+                  "type": "box",
+                  "id": "body",
+                  "w": 440,
+                  "h": 145,
+                  "layout": "stack",
+                  "fill": "#F7F2EC",
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "message",
+                      "text": "请填写姓名、邮箱并选择一个场次。\n提交后可返回修改。",
+                      "x": 16,
+                      "y": 12,
+                      "w": 408,
+                      "h": 50,
+                      "fontSize": 16,
+                      "color": "#41352D"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "invalid",
+                "root": {
+                  "type": "box",
+                  "id": "body",
+                  "w": 440,
+                  "h": 145,
+                  "layout": "stack",
+                  "fill": "#FCEDE5",
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "message",
+                      "text": "还差一步：请填写姓名、带 @ 的邮箱，\n并选择一个分享场次。",
+                      "x": 16,
+                      "y": 12,
+                      "w": 408,
+                      "h": 50,
+                      "fontSize": 16,
+                      "color": "#41352D"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "success",
+                "root": {
+                  "type": "box",
+                  "id": "body",
+                  "w": 440,
+                  "h": 145,
+                  "layout": "stack",
+                  "fill": "#EAF2E6",
+                  "children": [
+                    {
+                      "type": "label",
+                      "id": "message",
+                      "text": {
+                        "fn": "concat",
+                        "args": [
+                          "报名已记录（演示）\n",
+                          {
+                            "variable": "who"
+                          },
+                          " · ",
+                          {
+                            "variable": "session"
+                          }
+                        ]
+                      },
+                      "x": 16,
+                      "y": 12,
+                      "w": 408,
+                      "h": 50,
+                      "fontSize": 16,
+                      "color": "#41352D"
+                    },
+                    {
+                      "type": "button",
+                      "id": "back",
+                      "text": "返回修改",
+                      "x": 16,
+                      "y": 86,
+                      "w": 160,
+                      "h": 40,
+                      "fill": "#944F37",
+                      "color": "#FFFFFF",
+                      "fontSize": 16,
+                      "radius": 6,
+                      "on": {
+                        "click": [
+                          {
+                            "type": "set-panel-state",
+                            "target": {
+                              "ref": "feedback"
+                            },
+                            "state": "idle"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mobile",
+      "name": "390px移动布局",
+      "canvas": {
+        "w": 390,
+        "h": 920
+      },
+      "root": {
+        "type": "box",
+        "id": "root",
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 920,
+        "layout": "stack",
+        "fill": "#FAF6EF",
+        "children": [
+          {
+            "type": "label",
+            "id": "mbrand",
+            "text": "校园阅读 / 报名",
+            "x": 24,
+            "y": 28,
+            "w": 342,
+            "h": 30,
+            "fontSize": 17,
+            "color": "#41352D"
+          },
+          {
+            "type": "label",
+            "id": "mtitle",
+            "text": "把一本书，\n讲给另一位同学",
+            "x": 24,
+            "y": 94,
+            "w": 342,
+            "h": 108,
+            "fontSize": 32,
+            "color": "#41352D",
+            "fontWeight": "bold"
+          },
+          {
+            "type": "label",
+            "id": "mmeta",
+            "text": "校园读书分享会\n12月5日 · 图书馆共享空间",
+            "x": 24,
+            "y": 235,
+            "w": 342,
+            "h": 68,
+            "fontSize": 20,
+            "color": "#41352D"
+          },
+          {
+            "type": "box",
+            "id": "mcard",
+            "x": 16,
+            "y": 337,
+            "w": 358,
+            "h": 466,
+            "layout": "stack",
+            "fill": "#FFFFFF",
+            "children": [],
+            "radius": 10
+          },
+          {
+            "type": "label",
+            "id": "mf",
+            "text": "预留一个分享席位",
+            "x": 36,
+            "y": 361,
+            "w": 318,
+            "h": 36,
+            "fontSize": 24,
+            "color": "#41352D"
+          },
+          {
+            "type": "label",
+            "id": "mn",
+            "text": "姓名",
+            "x": 36,
+            "y": 418,
+            "w": 318,
+            "h": 24,
+            "fontSize": 16,
+            "color": "#41352D"
+          },
+          {
+            "type": "input",
+            "id": "mname",
+            "x": 36,
+            "y": 450,
+            "w": 318,
+            "h": 44,
+            "value": "",
+            "fill": "#FFFFFF",
+            "stroke": "#CCBEB0",
+            "fontSize": 16
+          },
+          {
+            "type": "label",
+            "id": "me",
+            "text": "邮箱",
+            "x": 36,
+            "y": 516,
+            "w": 318,
+            "h": 24,
+            "fontSize": 16,
+            "color": "#41352D"
+          },
+          {
+            "type": "input",
+            "id": "memail",
+            "x": 36,
+            "y": 548,
+            "w": 318,
+            "h": 44,
+            "value": "",
+            "fill": "#FFFFFF",
+            "stroke": "#CCBEB0",
+            "fontSize": 16
+          },
+          {
+            "type": "combobox",
+            "id": "msession",
+            "x": 36,
+            "y": 615,
+            "w": 318,
+            "h": 44,
+            "options": [
+              "请选择场次",
+              "周六14:00-15:00",
+              "周六15:30-16:30"
+            ],
+            "selectedIndex": 0,
+            "fontSize": 16
+          },
+          {
+            "type": "button",
+            "id": "mbutton",
+            "text": "确认报名 · 布局示意",
+            "x": 36,
+            "y": 693,
+            "w": 318,
+            "h": 44,
+            "fill": "#944F37",
+            "color": "#FFFFFF",
+            "fontSize": 16,
+            "radius": 6
+          },
+          {
+            "type": "label",
+            "id": "mnote",
+            "text": "390px移动布局稿；交互请在桌面页体验。",
+            "x": 24,
+            "y": 840,
+            "w": 342,
+            "h": 48,
+            "fontSize": 14,
+            "color": "#41352D"
+          }
+        ]
+      }
+    }
+  ]
+}
