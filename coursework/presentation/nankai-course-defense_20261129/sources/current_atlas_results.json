@@ -1,0 +1,176 @@
+{
+  "all": {
+    "history": [
+      {
+        "date": "2026-10-04",
+        "sessions": 1,
+        "minutes": 70
+      },
+      {
+        "date": "2026-10-08",
+        "sessions": 1,
+        "minutes": 45
+      },
+      {
+        "date": "2026-10-11",
+        "sessions": 1,
+        "minutes": 100
+      },
+      {
+        "date": "2026-10-15",
+        "sessions": 1,
+        "minutes": 65
+      },
+      {
+        "date": "2026-10-19",
+        "sessions": 1,
+        "minutes": 90
+      },
+      {
+        "date": "2026-10-22",
+        "sessions": 1,
+        "minutes": 55
+      },
+      {
+        "date": "2026-10-26",
+        "sessions": 1,
+        "minutes": 115
+      },
+      {
+        "date": "2026-10-29",
+        "sessions": 1,
+        "minutes": 80
+      },
+      {
+        "date": "2026-11-02",
+        "sessions": 1,
+        "minutes": 60
+      },
+      {
+        "date": "2026-11-06",
+        "sessions": 1,
+        "minutes": 105
+      },
+      {
+        "date": "2026-11-10",
+        "sessions": 1,
+        "minutes": 75
+      },
+      {
+        "date": "2026-11-14",
+        "sessions": 1,
+        "minutes": 130
+      }
+    ],
+    "targets": [
+      {
+        "code": "M42",
+        "name": "猎户座大星云",
+        "constellation": "猎户座",
+        "distance_ly": 1344,
+        "category": "星云",
+        "color": "#f1a479",
+        "sessions": 3
+      },
+      {
+        "code": "M45",
+        "name": "昴星团",
+        "constellation": "金牛座",
+        "distance_ly": 444,
+        "category": "星团",
+        "color": "#87e8cd",
+        "sessions": 2
+      },
+      {
+        "code": "M31",
+        "name": "仙女座星系",
+        "constellation": "仙女座",
+        "distance_ly": 2537000,
+        "category": "星系",
+        "color": "#a9b9ff",
+        "sessions": 2
+      },
+      {
+        "code": "M8",
+        "name": "礁湖星云",
+        "constellation": "人马座",
+        "distance_ly": 4100,
+        "category": "星云",
+        "color": "#f1a479",
+        "sessions": 1
+      },
+      {
+        "code": "M51",
+        "name": "涡状星系",
+        "constellation": "猎犬座",
+        "distance_ly": 31000000,
+        "category": "星系",
+        "color": "#a9b9ff",
+        "sessions": 2
+      },
+      {
+        "code": "M13",
+        "name": "武仙座球状星团",
+        "constellation": "武仙座",
+        "distance_ly": 25000,
+        "category": "星团",
+        "color": "#87e8cd",
+        "sessions": 2
+      }
+    ],
+    "stats": {
+      "sessions": 12,
+      "minutes": 990,
+      "latest": "2026-11-14"
+    }
+  },
+  "nebula": {
+    "history": [
+      {
+        "date": "2026-10-04",
+        "sessions": 1,
+        "minutes": 70
+      },
+      {
+        "date": "2026-10-15",
+        "sessions": 1,
+        "minutes": 65
+      },
+      {
+        "date": "2026-10-26",
+        "sessions": 1,
+        "minutes": 115
+      },
+      {
+        "date": "2026-11-14",
+        "sessions": 1,
+        "minutes": 130
+      }
+    ],
+    "targets": [
+      {
+        "code": "M42",
+        "name": "猎户座大星云",
+        "constellation": "猎户座",
+        "distance_ly": 1344,
+        "category": "星云",
+        "color": "#f1a479",
+        "sessions": 3
+      },
+      {
+        "code": "M8",
+        "name": "礁湖星云",
+        "constellation": "人马座",
+        "distance_ly": 4100,
+        "category": "星云",
+        "color": "#f1a479",
+        "sessions": 1
+      }
+    ],
+    "stats": {
+      "sessions": 4,
+      "minutes": 380,
+      "latest": "2026-11-14"
+    }
+  }
+}

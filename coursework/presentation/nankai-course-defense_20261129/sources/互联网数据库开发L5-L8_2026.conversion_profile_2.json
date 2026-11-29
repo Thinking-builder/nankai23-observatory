@@ -1,0 +1,28 @@
+{
+  "schema": "ppt-master.source_to_md.profile.v1",
+  "converter": "pdf_to_md.py",
+  "conversion_type": "pdf",
+  "source": {
+    "path": "/Users/wangyumeng/FileSyS/01-WorkPwd/互联网数据库开发/webdata/互联网数据库开发L5-L8_2026.pdf",
+    "name": "互联网数据库开发L5-L8_2026.pdf",
+    "suffix": ".pdf",
+    "kind": "file",
+    "exists": true,
+    "size_bytes": 5573589
+  },
+  "outputs": {
+    "markdown": "互联网数据库开发L5-L8_2026.md",
+    "asset_dir": "互联网数据库开发L5-L8_2026_files",
+    "image_manifest": "互联网数据库开发L5-L8_2026_files/image_manifest.json",
+    "image_count": 107
+  },
+  "markdown": {
+    "line_count": 571,
+    "char_count": 14407,
+    "heading_count": 29,
+    "table_count": 0,
+    "image_ref_count": 107,
+    "link_count": 0
+  },
+  "warnings": []
+}

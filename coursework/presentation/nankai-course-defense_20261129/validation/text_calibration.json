@@ -1,0 +1,108 @@
+{
+  "roles": {
+    "body": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 24.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 3.9,
+      "latin_chars_per_100px": 8.1,
+      "caps_chars_per_100px": 7.5,
+      "digits_chars_per_100px": 7.1,
+      "citation_chars_per_100px": 7.5,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1377.2,
+        "slide": "P05",
+        "text": "浏览器GET /atlas?category=1 → SiteControll…"
+      }
+    },
+    "title": {
+      "family": "SimSun, Cambria, serif",
+      "size": 42.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.1,
+      "latin_chars_per_100px": 4.2,
+      "caps_chars_per_100px": 3.5,
+      "digits_chars_per_100px": 3.9,
+      "citation_chars_per_100px": 3.9,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 470.4,
+        "slide": "P06",
+        "text": "核心演示一：分类查询"
+      }
+    },
+    "subtitle": {
+      "family": "SimSun, Cambria, serif",
+      "size": 28.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 3.2,
+      "latin_chars_per_100px": 6.3,
+      "caps_chars_per_100px": 5.3,
+      "digits_chars_per_100px": 5.8,
+      "citation_chars_per_100px": 5.8,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1744.4,
+        "slide": "P05",
+        "text": "浏览器GET /atlas?category=1 → SiteControll…"
+      }
+    },
+    "annotation": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 18.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.2,
+      "latin_chars_per_100px": 10.8,
+      "caps_chars_per_100px": 10.0,
+      "digits_chars_per_100px": 9.5,
+      "citation_chars_per_100px": 10.0,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "code": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 20.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 4.7,
+      "latin_chars_per_100px": 9.7,
+      "caps_chars_per_100px": 9.0,
+      "digits_chars_per_100px": 8.6,
+      "citation_chars_per_100px": 9.0,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "cover": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 76.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 1.2,
+      "latin_chars_per_100px": 2.6,
+      "caps_chars_per_100px": 2.4,
+      "digits_chars_per_100px": 2.3,
+      "citation_chars_per_100px": 2.4,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "data": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 48.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.0,
+      "latin_chars_per_100px": 4.0,
+      "caps_chars_per_100px": 3.7,
+      "digits_chars_per_100px": 3.6,
+      "citation_chars_per_100px": 3.8,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    }
+  },
+  "script_samples": {},
+  "source": "spec_lock.md",
+  "generated_at": "2026-11-29T11:23:19Z",
+  "notes": [
+    "role cover (76px, at least twice body) has no cover_family and uses body_family; declare cover_family if it is display type",
+    "role data (48px, at least twice body) has no data_family and uses body_family; declare data_family if it is display type",
+    "every role is measured at normal weight; recalibrate a role realized as bold deck-wide with --role NAME:FAMILY:SIZE:bold: bold widens Latin and digits about 7%, while the bundled advance table gives CJK one width for both weights"
+  ]
+}

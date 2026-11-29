@@ -1,0 +1,24 @@
+{
+  "slides": 10,
+  "speaker_notes": 10,
+  "native_tables": 2,
+  "editable_shapes": 229,
+  "rendered_and_visually_inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "renderer": "LibreOffice PDF export; all slide PNGs inspected",
+  "output": "/Users/wangyumeng/FileSyS/01-WorkPwd/互联网数据库开发/webdata/data/team/南开23级老兵_项目展示(2311819_2313212).pptx",
+  "sha256": "9ddef6de658bf6c7d6820c6a1cab8bd96f15f413687d6536f95071856aae75f6",
+  "bytes": 1725462,
+  "material_limitations": [],
+  "advisories": "Two paragraph-detector warnings refer to independent member/function labels, not prose paragraphs."
+}

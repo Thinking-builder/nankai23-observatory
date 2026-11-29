@@ -1,0 +1,118 @@
+{
+  "business_tables": [
+    [
+      "obs_team_profile"
+    ],
+    [
+      "obs_team_roles"
+    ],
+    [
+      "obs_team_members"
+    ],
+    [
+      "obs_team_links"
+    ],
+    [
+      "obs_sky_categories"
+    ],
+    [
+      "obs_sky_targets"
+    ],
+    [
+      "obs_sky_observations"
+    ],
+    [
+      "obs_portal_posts"
+    ],
+    [
+      "obs_portal_tags"
+    ],
+    [
+      "obs_portal_post_tags"
+    ],
+    [
+      "obs_portal_messages"
+    ],
+    [
+      "obs_admin_users"
+    ],
+    [
+      "obs_admin_audit"
+    ]
+  ],
+  "initial_targets": 6,
+  "initial_observations": [
+    12,
+    990
+  ],
+  "git_log": "37608f1 针对个人作业的优化\n013e098 完成前端界面的视觉优化\n7652721 完成Darkroom摄影档案主题适配\n164665f 完成Console主题前端优化\n5087596 完善真实团队展示与课程交付入口\n1339cac 完成了Yii2的框架的部署适配\n",
+  "git_remote": "",
+  "report_verification": {
+    "reports": [
+      {
+        "file": "data/team/南开23级老兵_实现文档(2311819_2313212).pdf",
+        "pages": 2,
+        "sha256": "21331ecf04d1cd3616e0709d353297b6cb47bf6fe4bce174f363aa03dfca4a41"
+      },
+      {
+        "file": "data/team/南开23级老兵_设计文档(2311819_2313212).pdf",
+        "pages": 3,
+        "sha256": "53365ad17e9d66f891eca905af08c775109a5e6959e476624e19e33467fd46bf"
+      },
+      {
+        "file": "data/team/南开23级老兵_需求文档(2311819_2313212).pdf",
+        "pages": 2,
+        "sha256": "fdfcc881ecb3503f45e13170f1922ada1356a7af521f99815208f75055606a13"
+      },
+      {
+        "file": "data/team/南开23级老兵_用户手册(2311819_2313212).pdf",
+        "pages": 2,
+        "sha256": "bf246b40ba6250dee11d37ef2736c5c54be4a7b733c51fa80b9091c65360b591"
+      },
+      {
+        "file": "data/team/南开23级老兵_部署文档(2311819_2313212).pdf",
+        "pages": 2,
+        "sha256": "8fb7e55e4a8d57fc3710fb199be2b328fe3b90598b055a3d9a54beb724106b80"
+      },
+      {
+        "file": "data/team/南开23级老兵_项目展示(2311819_2313212).pdf",
+        "pages": 2,
+        "sha256": "9b9b3ee4d7755d84d47a6b952c1350b5096ec3eac4450d26cf07af760b5cf202"
+      },
+      {
+        "file": "coursework/personal/欧阳子恒/03/报告.pdf",
+        "pages": 2,
+        "sha256": "94dd7fbd1c2fda4593c4c6ab059fd178590c828c7282e5cebc6b1f14e93371ab"
+      },
+      {
+        "file": "coursework/personal/欧阳子恒/02/报告.pdf",
+        "pages": 2,
+        "sha256": "5ddfa482232d24bb4c06fbc9cb10467a8c21cd04b620143acb0588489db173c0"
+      },
+      {
+        "file": "coursework/personal/欧阳子恒/01/报告.pdf",
+        "pages": 3,
+        "sha256": "69e20019e030456254a77b756ba136524dcdff0eef5275dbc0fd7e957a5975d1"
+      },
+      {
+        "file": "coursework/personal/王雨萌/03/报告.pdf",
+        "pages": 2,
+        "sha256": "d69806617b6c422563a0261e96a4abb9cf265b711bea7441429c3f4e5684550f"
+      },
+      {
+        "file": "coursework/personal/王雨萌/02/报告.pdf",
+        "pages": 2,
+        "sha256": "54afe865f03821a70e31896c497edd22b092824826f4400fd96ca5d3c59bb96a"
+      },
+      {
+        "file": "coursework/personal/王雨萌/01/报告.pdf",
+        "pages": 3,
+        "sha256": "7638746384c58fdcef4a9e5ad1a6bdfb8b0c079c1d7f36e4c7b983af347eba12"
+      }
+    ],
+    "total_pages": 27,
+    "protected_files_unchanged": 540,
+    "http_downloads": 13,
+    "all_pdf_zip_pairs_equal": true
+  }
+}

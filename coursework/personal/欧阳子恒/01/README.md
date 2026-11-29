@@ -13,7 +13,7 @@ Chrome扩展：接口响应对照器，Manifest V3，版本2.0.0。
 
 ## 提交内容
 
-报告.pdf为三页说明。插件压缩包含完整manifest、界面、功能代码、本地jQuery3.7.1与MIT许可证。实验目录保留请求脚本与jQuery事件代码；证据目录保存Chrome实际请求/响应文本、JSON、脱敏HAR、网页前后状态、扩展管理页与验证摘要。HTTP请求正文、响应和状态应以当次实际结果为准；公共服务不可用时应保留真实错误，不使用本地天文项目冒充。
+报告.pdf为三页说明。插件压缩包含完整manifest、界面、功能代码和本地jQuery3.7.1。实验目录保留请求脚本与jQuery事件代码；证据目录保存Chrome实际请求/响应文本、JSON、脱敏HAR、网页前后状态、扩展管理页与验证摘要。HTTP请求正文、响应和状态应以当次实际结果为准；公共服务不可用时应保留真实错误。
 
 ## 证据说明
 
@@ -22,6 +22,5 @@ Chrome扩展：接口响应对照器，Manifest V3，版本2.0.0。
 在项目仓库重新采集：python scripts/capture_assignment_one.py --owner 欧阳子恒
 定向重建：python scripts/package.py --personal-only --assignment 1
 
-本实验不使用localhost、/lab或天文站点接口；其他个人作业保持独立。
 
 HAR中还包含故意断网测试：失败条目的-1是录制器表示“未收到HTTP响应”的标记，不是HTTP状态码，不能与200/201混淆。

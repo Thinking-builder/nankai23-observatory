@@ -1,0 +1,23 @@
+# Reproducible presentation sources; omit local sessions and intermediate exports.
+/backup/
+/live_preview/
+/confirm_ui/
+/validation/render/
+/exports/nankai-*.pptx
+/sources/*_files/
+/sources/*.pdf
+/sources/*.pptx
+/images/*
+!/images/deep-field.jpg
+!/images/site-home.png
+!/images/site-team.png
+!/images/site-atlas.png
+!/images/site-filter.png
+!/images/site-message.png
+!/images/site-downloads.png
+!/images/admin-moderation.png
+!/images/admin-audit.png
+!/images/wang-prototype.jpg
+!/images/ouyang-prototype.jpg
+!/images/wang-plugin.png
+!/images/ouyang-plugin.png

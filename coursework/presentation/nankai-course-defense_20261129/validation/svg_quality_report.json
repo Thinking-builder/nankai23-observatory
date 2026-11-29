@@ -1,0 +1,827 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "target": "/Users/wangyumeng/FileSyS/01-WorkPwd/互联网数据库开发/webdata/coursework/presentation/nankai-course-defense_20261129",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "e1690b44a133bcd44e60ecbc5ab0ab6689718144e5fc60268f51471f4a26480f",
+    "file_count": 10,
+    "files": [
+      {
+        "file": "01_slide.svg",
+        "sha256": "7c76ec26ae5a2774f8dd16a723a17e4c9dd9e558959332d7fbe526d0610ad187"
+      },
+      {
+        "file": "02_slide.svg",
+        "sha256": "0d5c02d319fe46e84fda05a228ee5a9a959ba94dfe31641344367efe7ecb7823"
+      },
+      {
+        "file": "03_slide.svg",
+        "sha256": "ed8f0a53e3c1151c72bce4d8d80c69b7719e84cb4a1dad2a4775d6ee78c2791d"
+      },
+      {
+        "file": "04_slide.svg",
+        "sha256": "63b9b70ab187d0c7c0d4bd62fa809a68b5b6f4a11d8ec4d2ea7701ee1d7954e1"
+      },
+      {
+        "file": "05_slide.svg",
+        "sha256": "8397f99972edd0f8aacab5a2291c3a9d74e2f888d8e5c88eaec1c4e0c2201497"
+      },
+      {
+        "file": "06_slide.svg",
+        "sha256": "c3526a5f2af377ee8631983c54b395d90322939ba9f1a9cff6b9cf28bcd6725f"
+      },
+      {
+        "file": "07_slide.svg",
+        "sha256": "ed616b3af538d68324ff60c7c294b3f92d2e2efa6f115642efdde2af350426a8"
+      },
+      {
+        "file": "08_slide.svg",
+        "sha256": "69f0bd0d42dd1bdd1388bbc437f03650c5aa0240a10fb8de4b90abfed3794999"
+      },
+      {
+        "file": "09_slide.svg",
+        "sha256": "0d3e7d11954c02d7ce4fb7438037e9c11eb49bee0222cc9c1af5ef028ed61b57"
+      },
+      {
+        "file": "10_slide.svg",
+        "sha256": "fa5b582a5a7d95c920940cdb12d1711b015e712463653c3d4f6188f212358ab5"
+      }
+    ]
+  },
+  "summary": {
+    "total": 10,
+    "passed": 8,
+    "warnings": 2,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 2,
+      "issues": [
+        {
+          "file": "01_slide.svg",
+          "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"team-identity\"> x=76.0, y=556.0..597.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+        },
+        {
+          "file": "02_slide.svg",
+          "message": "Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id=\"public-lane\"> x=54.0, y=265.0..322.0, 2 lines; <g id=\"admin-lane\"> x=690.0, y=265.0..322.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {
+      "#0D1724": [
+        "01_slide.svg"
+      ],
+      "#C68B56": [
+        "01_slide.svg"
+      ],
+      "#E7D5BF": [
+        "01_slide.svg"
+      ],
+      "#F6EEE4": [
+        "01_slide.svg"
+      ],
+      "#FFFFFF": [
+        "01_slide.svg",
+        "02_slide.svg",
+        "04_slide.svg",
+        "05_slide.svg",
+        "07_slide.svg",
+        "08_slide.svg"
+      ]
+    },
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 10,
+    "totals": {
+      "text_elements": 172,
+      "image_placements": 14,
+      "icons": 0,
+      "svg_geometry_elements": 89,
+      "preset_shapes": 1,
+      "page_frame_elements": 11,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 1,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 6,
+      "icons": 0,
+      "presets": 1,
+      "charts": 0,
+      "tables": 2,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 1,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": 0,
+    "geometry_elements": {
+      "circle": 0,
+      "ellipse": 0,
+      "line": 45,
+      "path": 0,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 44
+    },
+    "preset_names": {
+      "rightArrow": 1
+    },
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 2
+    },
+    "image_page_max_frame_share_range": [
+      0.0364,
+      1.0
+    ]
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_slide.svg",
+      "path": "coursework/presentation/nankai-course-defense_20261129/svg_output/01_slide.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"team-identity\"> x=76.0, y=556.0..597.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 8,
+          "images": {
+            "placements": 1,
+            "files": [
+              "deep-field.jpg"
+            ],
+            "max_frame_share": 1.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 1,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 2,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Cambria, serif"
+        ],
+        "text_elements": 8,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#0D1724",
+            "#C68B56",
+            "#E7D5BF",
+            "#F6EEE4",
+            "#FFFFFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "7c76ec26ae5a2774f8dd16a723a17e4c9dd9e558959332d7fbe526d0610ad187"
+    },
+    {
+      "file": "02_slide.svg",
+      "path": "coursework/presentation/nankai-course-defense_20261129/svg_output/02_slide.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id=\"public-lane\"> x=54.0, y=265.0..322.0, 2 lines; <g id=\"admin-lane\"> x=690.0, y=265.0..322.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 16,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 5,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Cambria, serif"
+        ],
+        "text_elements": 16,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#FFFFFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "0d5c02d319fe46e84fda05a228ee5a9a959ba94dfe31641344367efe7ecb7823"
+    },
+    {
+      "file": "03_slide.svg",
+      "path": "coursework/presentation/nankai-course-defense_20261129/svg_output/03_slide.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 3,
+            "files": [
+              "site-atlas.png",
+              "site-home.png",
+              "site-team.png"
+            ],
+            "max_frame_share": 0.0935
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Cambria, serif"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 6
+      },
+      "passed": true,
+      "source_sha256": "ed8f0a53e3c1151c72bce4d8d80c69b7719e84cb4a1dad2a4775d6ee78c2791d"
+    },
+    {
+      "file": "04_slide.svg",
+      "path": "coursework/presentation/nankai-course-defense_20261129/svg_output/04_slide.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 36,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 8,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 11,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Cambria, serif"
+        ],
+        "text_elements": 36,
+        "tspan_elements": 6,
+        "contextual_values": {
+          "colors": [
+            "#FFFFFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "63b9b70ab187d0c7c0d4bd62fa809a68b5b6f4a11d8ec4d2ea7701ee1d7954e1"
+    },
+    {
+      "file": "05_slide.svg",
+      "path": "coursework/presentation/nankai-course-defense_20261129/svg_output/05_slide.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 19,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 5,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 3,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 1,
+            "preset_names": {
+              "rightArrow": 1
+            },
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Cambria, serif"
+        ],
+        "text_elements": 19,
+        "tspan_elements": 9,
+        "contextual_values": {
+          "colors": [
+            "#FFFFFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "8397f99972edd0f8aacab5a2291c3a9d74e2f888d8e5c88eaec1c4e0c2201497"
+    },
+    {
+      "file": "06_slide.svg",
+      "path": "coursework/presentation/nankai-course-defense_20261129/svg_output/06_slide.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 10,
+          "images": {
+            "placements": 2,
+            "files": [
+              "site-atlas.png",
+              "site-filter.png"
+            ],
+            "max_frame_share": 0.1928
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Cambria, serif"
+        ],
+        "text_elements": 10,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "c3526a5f2af377ee8631983c54b395d90322939ba9f1a9cff6b9cf28bcd6725f"
+    },
+    {
+      "file": "07_slide.svg",
+      "path": "coursework/presentation/nankai-course-defense_20261129/svg_output/07_slide.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 17,
+          "images": {
+            "placements": 3,
+            "files": [
+              "admin-audit.png",
+              "admin-moderation.png",
+              "site-message.png"
+            ],
+            "max_frame_share": 0.0935
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 5,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Cambria, serif"
+        ],
+        "text_elements": 17,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#FFFFFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "ed616b3af538d68324ff60c7c294b3f92d2e2efa6f115642efdde2af350426a8"
+    },
+    {
+      "file": "08_slide.svg",
+      "path": "coursework/presentation/nankai-course-defense_20261129/svg_output/08_slide.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 22,
+          "images": {
+            "placements": 4,
+            "files": [
+              "ouyang-plugin.png",
+              "ouyang-prototype.jpg",
+              "wang-plugin.png",
+              "wang-prototype.jpg"
+            ],
+            "max_frame_share": 0.0364
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 13,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 13,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Cambria, serif"
+        ],
+        "text_elements": 22,
+        "tspan_elements": 18,
+        "contextual_values": {
+          "colors": [
+            "#FFFFFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "69f0bd0d42dd1bdd1388bbc437f03650c5aa0240a10fb8de4b90abfed3794999"
+    },
+    {
+      "file": "09_slide.svg",
+      "path": "coursework/presentation/nankai-course-defense_20261129/svg_output/09_slide.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 17,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Cambria, serif"
+        ],
+        "text_elements": 17,
+        "tspan_elements": 13
+      },
+      "passed": true,
+      "source_sha256": "0d3e7d11954c02d7ce4fb7438037e9c11eb49bee0222cc9c1af5ef028ed61b57"
+    },
+    {
+      "file": "10_slide.svg",
+      "path": "coursework/presentation/nankai-course-defense_20261129/svg_output/10_slide.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 1,
+            "files": [
+              "site-downloads.png"
+            ],
+            "max_frame_share": 0.2708
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 6,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 2,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 1,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif",
+          "SimSun, Cambria, serif"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 3
+      },
+      "passed": true,
+      "source_sha256": "fa5b582a5a7d95c920940cdb12d1711b015e712463653c3d4f6188f212358ab5"
+    }
+  ]
+}

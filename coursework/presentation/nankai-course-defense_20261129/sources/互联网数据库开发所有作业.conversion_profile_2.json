@@ -1,0 +1,28 @@
+{
+  "schema": "ppt-master.source_to_md.profile.v1",
+  "converter": "ppt_to_md.py",
+  "conversion_type": "pptx",
+  "source": {
+    "path": "/Users/wangyumeng/FileSyS/01-WorkPwd/互联网数据库开发/webdata/互联网数据库开发所有作业.pptx",
+    "name": "互联网数据库开发所有作业.pptx",
+    "suffix": ".pptx",
+    "kind": "file",
+    "exists": true,
+    "size_bytes": 5513239
+  },
+  "outputs": {
+    "markdown": "互联网数据库开发所有作业.md",
+    "asset_dir": "互联网数据库开发所有作业_files",
+    "image_manifest": "互联网数据库开发所有作业_files/image_manifest.json",
+    "image_count": 1
+  },
+  "markdown": {
+    "line_count": 190,
+    "char_count": 2352,
+    "heading_count": 14,
+    "table_count": 0,
+    "image_ref_count": 1,
+    "link_count": 1
+  },
+  "warnings": []
+}

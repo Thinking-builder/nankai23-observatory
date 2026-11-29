@@ -1,0 +1,77 @@
+
+[SCAN] Checking 10 SVG file(s)...
+
+[WARN] 01_slide.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id="team-identity"> x=76.0, y=556.0..597.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+
+[WARN] 02_slide.svg - Passed (with warnings)
+   viewBox: 0 0 1280 720
+   [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="public-lane"> x=54.0, y=265.0..322.0, 2 lines; <g id="admin-lane"> x=690.0, y=265.0..322.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+
+[OK] 03_slide.svg - Passed
+   viewBox: 0 0 1280 720
+
+[OK] 04_slide.svg - Passed
+   viewBox: 0 0 1280 720
+
+[OK] 05_slide.svg - Passed
+   viewBox: 0 0 1280 720
+
+[OK] 06_slide.svg - Passed
+   viewBox: 0 0 1280 720
+
+[OK] 07_slide.svg - Passed
+   viewBox: 0 0 1280 720
+
+[OK] 08_slide.svg - Passed
+   viewBox: 0 0 1280 720
+
+[OK] 09_slide.svg - Passed
+   viewBox: 0 0 1280 720
+
+[OK] 10_slide.svg - Passed
+   viewBox: 0 0 1280 720
+
+================================================================================
+[SUMMARY] Check Summary
+================================================================================
+
+Total files: 10
+  [OK] Fully passed: 8 (80%)
+  [WARN] With warnings: 2 (20%)
+  [ERROR] With errors: 0 (0%)
+
+Provenance categories:
+  blocking: 0          hard findings; gate also requires exit 0
+  introduced: 2        advisory; new or changed
+  inherited: 0         informational; prototype-identical
+  source-import: 0     informational; source-conversion loss
+
+[CARRIERS] Actual-use receipt (informational; not a quota)
+  Pages: 10 | text: 172 | images: 14 | icons: 0
+  Geometry: SVG elements 89 | native presets 1 | page-frame elements 11 | marker uses 0
+  Effects: inline emphasis 0 (pages 0) | gradients 1 (pages 1) | filters 0 (pages 0) | text effects 0 (pages 0)
+  Native objects: charts 0 | tables 2 | formulas 0
+  Presets: rightArrow x1
+  Relationship pages: 0 (§IX names order / link / parent / membership) | pages carrying a preset or connector: 1
+  Largest image-frame share on image pages: 3.6%–100.0%
+
+Contextual values beyond spec_lock anchors (informational):
+  Colors:
+    #FFFFFF  (6 files)
+    #0D1724  (1 file)
+    #C68B56  (1 file)
+    #E7D5BF  (1 file)
+    #F6EEE4  (1 file)
+Note: contextual page paint, gradient/effect colors, and export-safe typefaces are allowed.
+      Add a spec_lock row only when a value becomes a recurring named semantic role.
+
+[TIP] Common fixes:
+  1. XML well-formedness: write typography as raw Unicode (—, ©, →, NBSP); escape XML reserved chars as &amp; &lt; &gt; &quot; &apos; — never use HTML named entities like &nbsp; &mdash; &copy;
+  2. viewBox issues: root viewBox is the canvas authority (see references/canvas-formats.md)
+  3. Paint recommendation: generated SVG prefers uppercase #RRGGBB plus channel-specific opacity; compatible alternatives remain non-blocking
+  4. foreignObject: Use <text> + <tspan> for manual line breaks
+  5. Font issues: use PPT-safe exported typefaces (e.g. Arial / Consolas, with the CJK face of the deck language)
+
+[REPORT] JSON quality report exported: coursework/presentation/nankai-course-defense_20261129/validation/svg_quality_report.json

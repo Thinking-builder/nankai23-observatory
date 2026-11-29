@@ -18,24 +18,25 @@ DATA = ROOT / "data"
 TEAM = ["需求文档", "设计文档", "实现文档", "用户手册", "部署文档", "项目展示"]
 PERSONAL = ["Web 前端初探", "Web 前端设计", "开源建站工具初试"]
 REPORT_CSS = """
-@page{size:A4;margin:19mm 18mm 17mm}
+@page{size:A4;margin:18mm 18mm 17mm}
 *{box-sizing:border-box}
-body{margin:0;color:#242629;font:11pt/1.8 'Songti SC','SimSun',serif}
-header{text-align:center;padding:4px 0 12px;margin-bottom:14px;border-bottom:1px solid #c3beb6}
-h1{font-size:25pt;font-weight:600;line-height:1.3;margin:7px 0 12px}
+body{margin:0;color:#242629;font:11pt/1.65 'Songti SC','SimSun',serif}
+header{text-align:center;padding:2px 0 9px;margin-bottom:10px;border-bottom:1px solid #c3beb6}
+h1{font-size:23pt;font-weight:600;line-height:1.3;margin:5px 0 9px}
 .ident{font-size:10pt;line-height:1.7;white-space:pre-wrap;margin:0}
-h2{font-size:14pt;line-height:1.4;margin:16px 0 8px;break-after:avoid;color:#5e4938}
+h2{font-size:14pt;line-height:1.4;margin:13px 0 7px;break-after:avoid;color:#5e4938}
 h3{font-size:11pt;margin:10px 0 5px;break-after:avoid}
 p{margin:6px 0 10px;text-align:justify;orphans:3;widows:3}
 a{color:#5e4938;overflow-wrap:anywhere}ul,ol{padding-left:22px}li{margin-bottom:5px}
 table{width:100%;border-collapse:collapse;font:9pt/1.4 'Songti SC',serif;margin:8px 0}
 th,td{border-bottom:1px solid #c3beb6;text-align:left;padding:5px 6px;overflow-wrap:anywhere}
 th{border-top:1px solid #6d6254;background:#f3f0eb}tr{break-inside:avoid}thead{display:table-header-group}
-figure{margin:12px 0 14px;break-inside:avoid}
-img{display:block;width:auto;max-width:100%;max-height:84mm;margin:0 auto;object-fit:contain}
+figure{margin:10px 0 11px;break-inside:avoid}
+img{display:block;width:auto;max-width:100%;max-height:80mm;margin:0 auto;object-fit:contain}
 figcaption{font:9pt/1.5 'Songti SC',serif;color:#6d6254;text-align:left;margin-top:5px}
 .figure-pair{display:flex;align-items:flex-start;gap:12px;break-inside:avoid;margin:12px 0}
-.figure-pair figure{width:calc(50% - 6px);margin:0}.figure-pair img{max-height:66mm}
+.figure-pair figure{width:calc(50% - 6px);margin:0}.figure-pair img{max-height:58mm}
+strong{font-weight:700;color:#352b24}
 pre{background:#f3f1ed;border-left:2px solid #9b8068;padding:8px 10px;white-space:pre-wrap;break-inside:avoid;margin:9px 0}
 code{font:8pt/1.45 Menlo,monospace;overflow-wrap:anywhere}
 .page-break{break-before:page}
@@ -47,12 +48,19 @@ code{font:8pt/1.45 Menlo,monospace;overflow-wrap:anywhere}
 .module-map p{font-size:9pt;text-align:center;margin:4px 0}.module-shared{grid-column:1/-1}
 .relation-map{border-block:1px solid #c3beb6;margin:10px 0;padding:6px 8px;background:#f8f6f2}
 .relation-map p{font-size:9.5pt;margin:4px 0}
+.showcase img{max-height:67mm}
+body.design{font-size:10.5pt;line-height:1.5}
+.design .module-map{gap:5px;margin:7px 0}.design .module-map>div{padding:4px}
+.design .module-map p{margin:1px 0;font-size:8.8pt;line-height:1.35}
+.design .relation-map{padding:3px 7px;margin:6px 0}.design .relation-map p{font-size:9pt;line-height:1.25;margin:2px 0}
+.design .flow{margin:7px 0}.design .flow span{padding:5px 2px;font-size:8.8pt}
 .dictionary h2{margin-top:0}.dictionary h3{font-size:9.5pt;margin:5px 0 2px}
 .dictionary p{font-size:9pt;margin:4px 0 8px}
-.dictionary table{font-size:8pt;line-height:1.1;margin:2px 0 4px}
+.dictionary table{font-size:8.5pt;line-height:1.12;margin:2px 0 4px}
 .dictionary th,.dictionary td{padding:1px 4px}
 .dictionary th:nth-child(1){width:25%}.dictionary th:nth-child(2){width:12%}
 .dictionary th:nth-child(3){width:25%}.dictionary th:nth-child(4){width:38%}
+.dictionary-page-2 table{font-size:9pt;line-height:1.2}.dictionary-page-2 th,.dictionary-page-2 td{padding:2px 4px}
 .dictionary-block{break-inside:avoid}
 """
 
@@ -81,7 +89,7 @@ def dictionary():
         db.executescript((DATA / "install.sql").read_text(encoding="utf-8"))
         items = list(TABLES.items())
         for page, group in enumerate([items[:7], items[7:]], 1):
-            page_html = ['<div class="page-break"></div><div class="dictionary">', f'<h2>数据字典（{page}/2）</h2>',
+            page_html = [f'<div class="page-break"></div><div class="dictionary dictionary-page-{page}">', f'<h2>数据字典（{page}/2）</h2>',
                          '<p>表名统一加 obs_ 前缀。PK为主键，FK为外键，NN为非空，UQ为唯一。整数主键可由SQLite生成；空值规则和默认值依实际安装SQL列示。</p>']
             for name, (label, descriptions) in group:
                 columns = db.execute(f"PRAGMA table_info({name})").fetchall()
@@ -122,7 +130,7 @@ def render_pdf(browser, source, title, label, target, appendix="", *, personal=F
     content = (
         '<!doctype html><html lang="zh-CN"><meta charset="utf-8">'
         f'<base href="{source.parent.as_uri()}/"><style>{REPORT_CSS}</style>'
-        f'<body class="{"personal" if personal else "team"}"><header><h1>{escape(display_title)}</h1>'
+        f'<body class="{"personal" if personal else ("team design" if source.stem == "设计文档" else ("team showcase" if source.stem == "项目展示" else "team"))}"><header><h1>{escape(display_title)}</h1>'
         f'<p class="ident">{escape(label)}</p></header>{markup}</body></html>'
     )
     with TemporaryDirectory(dir=ROOT / "runtime") as temporary:

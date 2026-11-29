@@ -8,7 +8,7 @@
 
 ## 文件说明
 
-- 报告.pdf：三页说明性报告。
+- 报告.pdf：两页说明性报告。
 - axure/：原生.rp与补充的控件交互JSON源。
 - axure-html/：通过Axure“Generate HTML Files”本地发布的原型。
 - evidence/：原生编辑器、浏览器交互、移动布局、官方模板截图。

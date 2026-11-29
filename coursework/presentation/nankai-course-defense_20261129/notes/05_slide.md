@@ -1,0 +1,1 @@
+这里用一次星云分类查询说明MVC分层。浏览器发出带有分类参数的atlas请求，SiteController的actionAtlas先校验参数，再调用Portal模型的atlas方法。模型在SQLite中查询分类、天体和观测，汇总后返回JSON，由前端atlas脚本更新页面。下面列出了真实目录：控制器在controllers，模型在公共common目录下的models，页面在前台views下的site目录，交互脚本在web资源目录。后台对应AdminController、Admin模型与admin视图。查询逻辑集中在模型，页面负责呈现，控制器负责接收和协调请求。后台保存业务修改时，还会在同一事务中写入日志，这一点会在留言审核流程中说明。

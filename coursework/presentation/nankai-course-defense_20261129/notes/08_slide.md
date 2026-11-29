@@ -1,0 +1,1 @@
+两人的个人作业按同样的三项课程要求完成，但采用不同主题。作业一中，王雨萌研究httpbin表单请求，用jQuery切换摘要，Chrome插件保存和恢复表单草稿；欧阳子恒研究JSONPlaceholder，用jQuery折叠代码，插件对照GET和POST响应。这里特别说明，JSONPlaceholder返回的POST成功是模拟响应，不表示数据持久保存。作业二分别用Axure制作读书会报名和自习座位预约原型，前后台模板选择分别是Blog与Dashboard、Album与Tabler Vertical。移动端展示属于静态布局。作业三中，王雨萌的WordPress是巡夜准备手册，重点是阶段清单与侧栏导航；欧阳子恒的是时角观测日志，重点是日期、摘要和文章卡片。下方截图对应两人的原型和插件。
